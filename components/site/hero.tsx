@@ -1,0 +1,87 @@
+"use client";
+
+import { motion, type Variants } from "framer-motion";
+
+const EASE = [0.22, 0.61, 0.36, 1] as [number, number, number, number];
+
+const line: Variants = {
+  hidden: { y: "105%" },
+  show: (i: number) => ({
+    y: "0%",
+    transition: { duration: 1, ease: EASE, delay: 0.15 + i * 0.12 },
+  }),
+};
+
+const fade: Variants = {
+  hidden: { opacity: 0, y: 16 },
+  show: (i: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.8, ease: EASE, delay: 0.55 + i * 0.12 },
+  }),
+};
+
+export default function Hero() {
+  return (
+    <section className="relative mx-auto flex min-h-svh max-w-[1240px] flex-col justify-center px-5 pb-16 pt-36 sm:px-14">
+      <motion.p
+        variants={fade}
+        custom={0}
+        initial="hidden"
+        animate="show"
+        className="text-xs font-medium uppercase tracking-[0.22em] text-muted-foreground"
+      >
+        Estúdio digital independente
+      </motion.p>
+
+      <h1 className="mt-6 text-[clamp(38px,8.2vw,118px)] font-light leading-[1.02] tracking-[-0.03em]">
+        {["Design, código e imagem", "feitos com  a mesma mão."].map((text, i) => (
+          <span key={i} className="block overflow-hidden">
+            <motion.span variants={line} custom={i} initial="hidden" animate="show" className="block">
+              {i === 1 ? (
+                <>
+                  feitos com <em>a mesma mão.</em>
+                </>
+              ) : (
+                text
+              )}
+            </motion.span>
+          </span>
+        ))}
+      </h1>
+
+      <div className="mt-[clamp(40px,6vw,72px)] flex flex-wrap items-end justify-between gap-x-16 gap-y-8">
+        <motion.p
+          variants={fade}
+          custom={1}
+          initial="hidden"
+          animate="show"
+          className="max-w-[42ch] text-[clamp(16px,1.4vw,19px)] text-[color:var(--color-ink-soft)]"
+        >
+          Landing pages, produtos web, identidade, vídeo e marketing — um estúdio só, do
+          primeiro traço ao no ar.
+        </motion.p>
+        <motion.div
+          variants={fade}
+          custom={2}
+          initial="hidden"
+          animate="show"
+          className="flex flex-col items-start gap-3"
+        >
+          <a
+            href="#contato"
+            className="group inline-flex items-center gap-2.5 border-b border-foreground pb-1 text-base"
+          >
+            Começar um projeto
+            <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1.5">
+              →
+            </span>
+          </a>
+          <a href="#servicos" className="text-[15px] text-muted-foreground transition-colors hover:text-foreground">
+            Ver o que faço
+          </a>
+        </motion.div>
+      </div>
+    </section>
+  );
+}

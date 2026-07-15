@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+/* ---- Tema: luxo minimalista claro + tokens shadcn ---- */
+@theme {
+  --color-background: #f4f2ed;   /* porcelana */
+  --color-foreground: #1a1917;   /* tinta */
+  --color-card: #fbfaf7;
+  --color-card-foreground: #1a1917;
+  --color-muted: #ece9e2;
+  --color-muted-foreground: #8a867c;
+  --color-secondary: #eae7df;
+  --color-secondary-foreground: #1a1917;
+  --color-border: #dcd8ce;
+  --color-accent: #9a7b4f;       /* bronze/champagne */
+  --color-ink-soft: #46443e;
+
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+
+  --ease-lux: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3 { font-family: var(--font-display); font-weight: 300; letter-spacing: -0.02em; }
+em { font-style: italic; color: var(--color-accent); }
+
+::selection { background: var(--color-foreground); color: var(--color-background); }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; border-radius: 3px; }
+
+/* ---- Atmosfera: luz que deriva + grão de filme ---- */
+.atmos { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.atmos__light {
+  position: absolute; top: -20%; left: 50%; width: 90vmax; height: 90vmax; transform: translateX(-50%);
+  background: radial-gradient(circle at 50% 50%, rgba(154, 123, 79, 0.18), rgba(244, 242, 237, 0) 60%);
+  filter: blur(20px); animation: drift 22s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  from { transform: translate(-55%, 0); }
+  to   { transform: translate(-45%, 6%); }
+}
+.atmos::after {
+  content: ""; position: absolute; inset: -50%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  opacity: 0.035; mix-blend-mode: multiply;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atmos__light { animation: none; }
+  * { scroll-behavior: auto !important; }
+}
