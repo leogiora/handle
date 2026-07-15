@@ -36,7 +36,7 @@ export default function Hero() {
 
       <h1 className="mt-6 text-[clamp(38px,8.2vw,118px)] font-light leading-[1.02] tracking-[-0.03em]">
         {["Design, código e imagem", "feitos com  a mesma mão."].map((text, i) => (
-          <span key={i} className="block overflow-hidden">
+          <span key={i} className="block overflow-hidden pb-[0.18em] -mb-[0.18em]">
             <motion.span variants={line} custom={i} initial="hidden" animate="show" className="block">
               {i === 1 ? (
                 <>
