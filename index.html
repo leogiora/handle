@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ÓRBITA — Estúdio digital: landing pages, dev, design, vídeo e marketing</title>
+  <meta name="description" content="Estúdio digital que constrói landing pages, produtos web (frontend e backend), UI/UX, edição de vídeo, captação e marketing digital. Tudo orbitando um objetivo: converter." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- ponytail: Three.js via CDN import map, no build step. Swap version here if needed. -->
+  <script type="importmap">
+    { "imports": { "three": "https://unpkg.com/three@0.160.1/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#servicos">Pular para o conteúdo</a>
+
+  <header class="nav" id="top">
+    <a class="brand" href="#top" aria-label="ÓRBITA, início">
+      <span class="brand__mark" aria-hidden="true"></span>
+      ÓRBITA
+    </a>
+    <nav class="nav__links" aria-label="Principal">
+      <a href="#servicos">Serviços</a>
+      <a href="#processo">Processo</a>
+      <a href="#provas">Resultados</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="btn btn--primary nav__cta" href="#contato">Começar projeto</a>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <canvas id="bg" aria-hidden="true"></canvas>
+      <div class="hero__inner">
+        <p class="eyebrow reveal">Estúdio digital full-stack</p>
+        <h1 class="hero__title reveal">
+          Tudo que seu produto precisa,
+          <span class="grad">em uma órbita só.</span>
+        </h1>
+        <p class="hero__sub reveal">
+          Landing pages que convertem, produtos web de ponta a ponta, identidade visual,
+          vídeo e marketing. Um time, um ritmo — sem terceirizar o que importa.
+        </p>
+        <div class="hero__actions reveal">
+          <a class="btn btn--primary" href="#contato">Começar um projeto</a>
+          <a class="btn btn--ghost" href="#servicos">Ver serviços</a>
+        </div>
+        <ul class="hero__stats reveal" aria-label="Números do estúdio">
+          <li><b>7</b><span>frentes num time só</span></li>
+          <li><b>&lt;2s</b><span>meta de carregamento</span></li>
+          <li><b>100%</b><span>código e design próprios</span></li>
+        </ul>
+      </div>
+      <a class="scroll-hint" href="#servicos" aria-label="Rolar para serviços">
+        <span></span>
+      </a>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section id="servicos" class="section">
+      <header class="section__head reveal">
+        <p class="eyebrow">Serviços</p>
+        <h2>Sete frentes. Uma responsabilidade.</h2>
+        <p class="section__lead">
+          Clique em cada serviço para ver o que entra no escopo, entregáveis e como funciona.
+        </p>
+      </header>
+
+      <div class="bento">
+        <!-- cards populated + wired via JS from the data below -->
+      </div>
+    </section>
+
+    <!-- PROCESSO -->
+    <section id="processo" class="section section--alt">
+      <header class="section__head reveal">
+        <p class="eyebrow">Processo</p>
+        <h2>Do briefing ao no ar, sem ruído.</h2>
+      </header>
+      <ol class="process">
+        <li class="reveal">
+          <span class="process__n">01</span>
+          <h3>Descoberta</h3>
+          <p>Entendo o objetivo, o público e a métrica que importa. Sem isso, design é chute.</p>
+        </li>
+        <li class="reveal">
+          <span class="process__n">02</span>
+          <h3>Direção</h3>
+          <p>Protótipo, identidade e copy alinhados antes de escrever a primeira linha de código.</p>
+        </li>
+        <li class="reveal">
+          <span class="process__n">03</span>
+          <h3>Construção</h3>
+          <p>Frontend, backend, vídeo e integrações. Rápido, acessível e feito pra durar.</p>
+        </li>
+        <li class="reveal">
+          <span class="process__n">04</span>
+          <h3>No ar &amp; ajuste</h3>
+          <p>Deploy, medição e iteração com base em dado real — não em opinião.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- RESULTADOS / PROVA -->
+    <section id="provas" class="section">
+      <header class="section__head reveal">
+        <p class="eyebrow">Por que um time só</p>
+        <h2>Menos fornecedores, menos ruído, mais resultado.</h2>
+      </header>
+      <div class="proof">
+        <blockquote class="proof__quote reveal">
+          <p>“Design, código e vídeo puxados pela mesma pessoa: o que a landing promete, o produto entrega — e o vídeo vende.”</p>
+          <cite>— A ideia por trás do estúdio</cite>
+        </blockquote>
+        <ul class="proof__grid">
+          <li class="reveal"><b>Uma conversa</b><span>em vez de coordenar 4 freelas que não se falam.</span></li>
+          <li class="reveal"><b>Estética + performance</b><span>bonito que carrega rápido e passa em Lighthouse.</span></li>
+          <li class="reveal"><b>Ponta a ponta</b><span>da captação do vídeo ao deploy do backend.</span></li>
+          <li class="reveal"><b>Medível</b><span>cada entrega amarrada a uma métrica de negócio.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CTA / CONTATO -->
+    <section id="contato" class="section cta">
+      <div class="cta__card reveal">
+        <h2>Tem um projeto em órbita?</h2>
+        <p>Conta o objetivo em duas linhas. Respondo com um caminho e um prazo — sem enrolação.</p>
+        <div class="cta__actions">
+          <a class="btn btn--primary" href="mailto:leogiora@hotmail.com?subject=Novo%20projeto%20—%20ÓRBITA">Enviar e-mail</a>
+          <a class="btn btn--ghost" href="#servicos">Rever serviços</a>
+        </div>
+        <p class="cta__note">CTA e contato são placeholders — troca por WhatsApp, formulário ou Calendly quando decidir.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span class="brand"><span class="brand__mark" aria-hidden="true"></span> ÓRBITA</span>
+    <p>Estúdio digital · landing · frontend · backend · UI/UX · vídeo · marketing</p>
+    <a href="#top">Voltar ao topo ↑</a>
+  </footer>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
