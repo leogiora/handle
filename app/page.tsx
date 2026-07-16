@@ -17,7 +17,7 @@ export default function Home() {
         Pular para o conteúdo
       </a>
       <Nav />
-      <main>
+      <main id="top">
         <Hero />
         <Services />
         <Manifesto />

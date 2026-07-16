@@ -1,8 +1,7 @@
 export default function Nav() {
   return (
     <header
-      id="top"
-      className="fixed inset-x-0 top-0 z-50 mix-blend-multiply flex items-center gap-8 px-5 py-5 sm:px-14"
+      className="fixed inset-x-0 top-0 z-50 flex items-center gap-8 border-b border-border/60 bg-background/80 px-5 py-5 backdrop-blur-md sm:px-14"
     >
       <a href="#top" className="font-[family-name:var(--font-display)] text-xl tracking-tight">
         ÓRBITA<sup className="text-[0.5em] -top-[0.7em] relative">®</sup>
