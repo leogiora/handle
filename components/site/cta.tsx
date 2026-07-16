@@ -179,7 +179,7 @@ const EmailBadge = () => {
     <a
       ref={ref}
       href="mailto:leogiora@hotmail.com?subject=Novo%20projeto%20—%20ÓRBITA"
-      className="block w-[180px] sm:w-[260px] h-auto cursor-pointer"
+      className="block w-[220px] sm:w-[260px] h-auto cursor-pointer"
       onMouseMove={onMouseMove}
       onMouseLeave={onMouseLeave}
       onMouseEnter={onMouseEnter}
