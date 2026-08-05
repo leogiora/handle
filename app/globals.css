@@ -1,18 +1,18 @@
 @import "tailwindcss";
 
-/* ---- Tema: luxo minimalista claro + tokens shadcn ---- */
+/* ---- Tema: Ink & Clay — pedra encorpada + terracota, tokens shadcn ---- */
 @theme {
-  --color-background: oklch(96.13% 0.0070 88.64);   /* porcelana */
-  --color-foreground: oklch(21.38% 0.0042 84.59);   /* tinta */
-  --color-card: oklch(98.50% 0.0041 91.45);
-  --color-card-foreground: oklch(21.38% 0.0042 84.59);
-  --color-muted: oklch(93.44% 0.0099 87.47);
-  --color-muted-foreground: oklch(54.00% 0.0155 88.73);  /* darkened from 62% for WCAG AA on small text */
-  --color-secondary: oklch(92.81% 0.0112 89.73);
-  --color-secondary-foreground: oklch(21.38% 0.0042 84.59);
-  --color-border: oklch(88.26% 0.0142 88.69);
-  --color-accent: oklch(54.00% 0.0716 75.42);       /* bronze/champagne, darkened for WCAG AA on small text */
-  --color-ink-soft: oklch(38.66% 0.0103 91.62);
+  --color-background: oklch(90.90% 0.0178 81.3);   /* pedra/greige encorpada */
+  --color-foreground: oklch(23.40% 0.0112 73.4);   /* tinta quente */
+  --color-card: oklch(94.20% 0.0160 82.8);
+  --color-card-foreground: oklch(23.40% 0.0112 73.4);
+  --color-muted: oklch(86.70% 0.0238 82.1);
+  --color-muted-foreground: oklch(50.00% 0.0120 81.7);  /* 4.5:1+ garantido no bg e no card */
+  --color-secondary: oklch(88.50% 0.0200 82.0);
+  --color-secondary-foreground: oklch(23.40% 0.0112 73.4);
+  --color-border: oklch(82.10% 0.0317 81.7);
+  --color-accent: oklch(51.50% 0.1308 41.9);        /* terracota, 4.5:1+ garantido */
+  --color-ink-soft: oklch(40.00% 0.0180 81.7);
 
   --font-display: var(--font-fraunces), Georgia, serif;
   --font-body: var(--font-inter), system-ui, sans-serif;
@@ -49,7 +49,7 @@ html { scrollbar-width: thin; scrollbar-color: var(--color-accent) var(--color-b
 .atmos { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
 .atmos__light {
   position: absolute; top: -20%; left: 50%; width: 90vmax; height: 90vmax; transform: translateX(-50%);
-  background: radial-gradient(circle at 50% 50%, rgba(154, 123, 79, 0.18), rgba(244, 242, 237, 0) 60%);
+  background: radial-gradient(circle at 50% 50%, rgba(163, 73, 34, 0.16), rgba(231, 224, 212, 0) 60%);
   filter: blur(20px); animation: drift 22s ease-in-out infinite alternate;
 }
 @keyframes drift {
