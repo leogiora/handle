@@ -203,18 +203,18 @@ const EmailBadge = () => {
               <rect width="260" height="54" fill="white" rx="10" />
             </mask>
           </defs>
-          <rect width="260" height="54" rx="10" fill="#ddd" />
-          <rect x="4" y="4" width="252" height="46" rx="8" fill="transparent" stroke="#bbb" strokeWidth="1" />
-          <text fontFamily="Helvetica-Bold, Helvetica" fontSize="8" fontWeight="bold" letterSpacing="1.5" fill="#666" x="150" y="20" textAnchor="middle">
+          <rect width="260" height="54" rx="10" fill="var(--color-secondary)" />
+          <rect x="4" y="4" width="252" height="46" rx="8" fill="transparent" stroke="var(--color-border)" strokeWidth="1" />
+          <text fontFamily="var(--font-body)" fontSize="8" fontWeight="bold" letterSpacing="1.5" fill="var(--color-muted-foreground)" x="150" y="20" textAnchor="middle">
             ÓRBITA · ESTÚDIO DIGITAL
           </text>
-          <text fontFamily="Helvetica-Bold, Helvetica" fontSize="16" fontWeight="bold" fill="#666" x="150" y="40" textAnchor="middle">
+          <text fontFamily="var(--font-display)" fontSize="17" fontWeight="500" fill="var(--color-foreground)" x="150" y="40" textAnchor="middle">
             Enviar e-mail →
           </text>
-          <g transform="translate(8, 9)" fill="none" stroke="#666">
-            <circle cx="18" cy="18" r="7.5" fill="#666" stroke="none" />
+          <g transform="translate(8, 9)" fill="none" stroke="var(--color-ink-soft)">
+            <circle cx="18" cy="18" r="7.5" fill="var(--color-ink-soft)" stroke="none" />
             <ellipse cx="18" cy="18" rx="16" ry="6" strokeWidth="1.5" transform="rotate(-24 18 18)" />
-            <circle cx="30.5" cy="10.5" r="2" fill="#666" stroke="none" />
+            <circle cx="30.5" cy="10.5" r="2" fill="var(--color-accent)" stroke="none" />
           </g>
           <g style={{ mixBlendMode: "overlay" }} mask="url(#badgeMask)">
             <g style={{
@@ -224,7 +224,7 @@ const EmailBadge = () => {
               animation: disableOverlayAnimation ? "none" : "overlayAnimation1 5s infinite",
               willChange: "transform"
             }}>
-              <polygon points="0,0 260,54 260,0 0,54" fill="hsl(358, 100%, 62%)" filter="url(#blur1)" opacity="0.5" />
+              <polygon points="0,0 260,54 260,0 0,54" fill="hsl(28, 45%, 42%)" filter="url(#blur1)" opacity="0.5" />
             </g>
             <g style={{
               transform: `rotate(${firstOverlayPosition + 10}deg)`,
@@ -233,7 +233,7 @@ const EmailBadge = () => {
               animation: disableOverlayAnimation ? "none" : "overlayAnimation2 5s infinite",
               willChange: "transform"
             }}>
-              <polygon points="0,0 260,54 260,0 0,54" fill="hsl(30, 100%, 50%)" filter="url(#blur1)" opacity="0.5" />
+              <polygon points="0,0 260,54 260,0 0,54" fill="hsl(35, 55%, 55%)" filter="url(#blur1)" opacity="0.5" />
             </g>
             <g style={{
               transform: `rotate(${firstOverlayPosition + 20}deg)`,
@@ -242,7 +242,7 @@ const EmailBadge = () => {
               animation: disableOverlayAnimation ? "none" : "overlayAnimation3 5s infinite",
               willChange: "transform"
             }}>
-              <polygon points="0,0 260,54 260,0 0,54" fill="hsl(60, 100%, 50%)" filter="url(#blur1)" opacity="0.5" />
+              <polygon points="0,0 260,54 260,0 0,54" fill="hsl(42, 65%, 70%)" filter="url(#blur1)" opacity="0.5" />
             </g>
             <g style={{
               transform: `rotate(${firstOverlayPosition + 30}deg)`,
@@ -251,7 +251,7 @@ const EmailBadge = () => {
               animation: disableOverlayAnimation ? "none" : "overlayAnimation4 5s infinite",
               willChange: "transform"
             }}>
-              <polygon points="0,0 260,54 260,0 0,54" fill="hsl(96, 100%, 50%)" filter="url(#blur1)" opacity="0.5" />
+              <polygon points="0,0 260,54 260,0 0,54" fill="hsl(24, 38%, 48%)" filter="url(#blur1)" opacity="0.5" />
             </g>
             <g style={{
               transform: `rotate(${firstOverlayPosition + 40}deg)`,
@@ -260,7 +260,7 @@ const EmailBadge = () => {
               animation: disableOverlayAnimation ? "none" : "overlayAnimation5 5s infinite",
               willChange: "transform"
             }}>
-              <polygon points="0,0 260,54 260,0 0,54" fill="hsl(233, 85%, 47%)" filter="url(#blur1)" opacity="0.5" />
+              <polygon points="0,0 260,54 260,0 0,54" fill="hsl(45, 70%, 78%)" filter="url(#blur1)" opacity="0.5" />
             </g>
             <g style={{
               transform: `rotate(${firstOverlayPosition + 50}deg)`,
@@ -269,7 +269,7 @@ const EmailBadge = () => {
               animation: disableOverlayAnimation ? "none" : "overlayAnimation6 5s infinite",
               willChange: "transform"
             }}>
-              <polygon points="0,0 260,54 260,0 0,54" fill="hsl(271, 85%, 47%)" filter="url(#blur1)" opacity="0.5" />
+              <polygon points="0,0 260,54 260,0 0,54" fill="hsl(32, 30%, 33%)" filter="url(#blur1)" opacity="0.5" />
             </g>
             <g style={{
               transform: `rotate(${firstOverlayPosition + 60}deg)`,
@@ -278,7 +278,7 @@ const EmailBadge = () => {
               animation: disableOverlayAnimation ? "none" : "overlayAnimation7 5s infinite",
               willChange: "transform"
             }}>
-              <polygon points="0,0 260,54 260,0 0,54" fill="hsl(300, 20%, 35%)" filter="url(#blur1)" opacity="0.5" />
+              <polygon points="0,0 260,54 260,0 0,54" fill="hsl(38, 50%, 60%)" filter="url(#blur1)" opacity="0.5" />
             </g>
             <g style={{
               transform: `rotate(${firstOverlayPosition + 70}deg)`,
