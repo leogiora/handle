@@ -203,18 +203,20 @@ const EmailBadge = () => {
               <rect width="260" height="54" fill="white" rx="10" />
             </mask>
           </defs>
-          <rect width="260" height="54" rx="10" fill="var(--color-secondary)" />
-          <rect x="4" y="4" width="252" height="46" rx="8" fill="transparent" stroke="var(--color-border)" strokeWidth="1" />
-          <text fontFamily="var(--font-body)" fontSize="8" fontWeight="bold" letterSpacing="1.5" fill="var(--color-muted-foreground)" x="150" y="20" textAnchor="middle">
+          {/* Colors frozen as literal hex (not theme tokens) — this badge is
+              intentionally exempt from palette changes, see docs/superpowers/specs. */}
+          <rect width="260" height="54" rx="10" fill="#eae7df" />
+          <rect x="4" y="4" width="252" height="46" rx="8" fill="transparent" stroke="#dcd8ce" strokeWidth="1" />
+          <text fontFamily="var(--font-body)" fontSize="8" fontWeight="bold" letterSpacing="1.5" fill="#726e65" x="150" y="20" textAnchor="middle">
             ÓRBITA · ESTÚDIO DIGITAL
           </text>
-          <text fontFamily="var(--font-display)" fontSize="17" fontWeight="500" fill="var(--color-foreground)" x="150" y="40" textAnchor="middle">
+          <text fontFamily="var(--font-display)" fontSize="17" fontWeight="500" fill="#1a1917" x="150" y="40" textAnchor="middle">
             Enviar e-mail →
           </text>
-          <g transform="translate(8, 9)" fill="none" stroke="var(--color-ink-soft)">
-            <circle cx="18" cy="18" r="7.5" fill="var(--color-ink-soft)" stroke="none" />
+          <g transform="translate(8, 9)" fill="none" stroke="#46443e">
+            <circle cx="18" cy="18" r="7.5" fill="#46443e" stroke="none" />
             <ellipse cx="18" cy="18" rx="16" ry="6" strokeWidth="1.5" transform="rotate(-24 18 18)" />
-            <circle cx="30.5" cy="10.5" r="2" fill="var(--color-accent)" stroke="none" />
+            <circle cx="30.5" cy="10.5" r="2" fill="#87693d" stroke="none" />
           </g>
           <g style={{ mixBlendMode: "overlay" }} mask="url(#badgeMask)">
             <g style={{
