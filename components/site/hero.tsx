@@ -51,16 +51,26 @@ export default function Hero() {
       </h1>
 
       <div className="mt-[clamp(40px,6vw,72px)] flex flex-wrap items-end justify-between gap-x-16 gap-y-8">
-        <motion.p
+        <motion.div
           variants={fade}
           custom={1}
           initial="hidden"
           animate="show"
-          className="max-w-[42ch] text-[clamp(16px,1.4vw,19px)] text-[color:var(--color-ink-soft)]"
+          className="flex flex-col gap-6 sm:flex-row sm:items-end sm:gap-10"
         >
-          Landing pages, produtos web, identidade, vídeo e marketing — um estúdio só, do
-          primeiro traço ao no ar.
-        </motion.p>
+          <p className="max-w-[42ch] text-[clamp(16px,1.4vw,19px)] text-[color:var(--color-ink-soft)]">
+            Landing pages, produtos web, identidade, vídeo e marketing — um estúdio só, do
+            primeiro traço ao no ar.
+          </p>
+          <div className="flex shrink-0 items-baseline gap-2.5 border-l border-border pl-6">
+            <span className="font-[family-name:var(--font-display)] text-[clamp(30px,3.4vw,42px)] font-light leading-none text-accent">
+              5
+            </span>
+            <span className="max-w-[9ch] text-[11px] uppercase leading-tight tracking-[0.14em] text-muted-foreground">
+              anos de estúdio
+            </span>
+          </div>
+        </motion.div>
         <motion.div
           variants={fade}
           custom={2}
