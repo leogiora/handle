@@ -1,8 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import clsx from "clsx";
 import Reveal from "@/components/reveal";
+import { ScrollTrigger } from "@/lib/gsap";
 
 type Service = {
   name: string;
@@ -58,7 +60,33 @@ const SERVICES: Service[] = [
 
 export default function Services() {
   const [open, setOpen] = useState<number | null>(null);
+  const [scrollActive, setScrollActive] = useState<number | null>(null);
+  const itemRefs = useRef<Array<HTMLLIElement | null>>([]);
   const svc = open !== null ? SERVICES[open] : null;
+
+  // Scroll-driven equivalent of the hover affordance below, so touch
+  // devices (no hover) get the same "which service is this" signal
+  // as the item crosses the center of the viewport. Skipped entirely
+  // under prefers-reduced-motion — hover/click still fully work.
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const triggers = itemRefs.current.map((el, i) => {
+      if (!el) return null;
+      return ScrollTrigger.create({
+        trigger: el,
+        start: "top 65%",
+        end: "bottom 35%",
+        onToggle: (self) => {
+          if (self.isActive) setScrollActive(i);
+        },
+      });
+    });
+
+    return () => {
+      triggers.forEach((t) => t?.kill());
+    };
+  }, []);
 
   return (
     <section id="servicos" className="mx-auto max-w-[1240px] px-5 py-[clamp(90px,13vw,200px)] sm:px-14">
@@ -76,30 +104,41 @@ export default function Services() {
       </div>
 
       <ul className="border-t border-border">
-        {SERVICES.map((s, i) => (
-          <li key={s.name}>
-            <button
-              onClick={() => setOpen(i)}
-              className="group grid w-full grid-cols-[40px_1fr] items-baseline gap-6 border-b border-border py-[clamp(24px,3vw,40px)] text-left transition-[padding] duration-[400ms] ease-[var(--ease-lux)] hover:pl-6 sm:grid-cols-[64px_1fr_auto]"
-            >
-              <span className="text-[13px] tracking-[0.1em] text-muted-foreground">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <span className="col-start-2">
-                <span className="block font-[family-name:var(--font-display)] text-[clamp(26px,4.4vw,54px)] font-light leading-none tracking-[-0.02em]">
-                  {s.name}
+        {SERVICES.map((s, i) => {
+          const isActive = scrollActive === i;
+          return (
+            <li key={s.name} ref={(el) => { itemRefs.current[i] = el; }}>
+              <button
+                onClick={() => setOpen(i)}
+                className={clsx(
+                  "group grid w-full grid-cols-[40px_1fr] items-baseline gap-6 border-b border-border py-[clamp(24px,3vw,40px)] text-left transition-[padding] duration-[400ms] ease-[var(--ease-lux)] hover:pl-6 sm:grid-cols-[64px_1fr_auto]",
+                  isActive && "pl-6"
+                )}
+              >
+                <span className="text-[13px] tracking-[0.1em] text-muted-foreground">
+                  {String(i + 1).padStart(2, "0")}
                 </span>
-                <span className="mt-3 block max-w-[34ch] text-[15px] text-muted-foreground">{s.desc}</span>
-              </span>
-              <span className="col-start-3 hidden items-center gap-2 whitespace-nowrap text-[13px] uppercase tracking-[0.12em] text-muted-foreground transition-colors group-hover:text-accent sm:inline-flex">
-                Ver
-                <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                  ↗
+                <span className="col-start-2">
+                  <span
+                    className={clsx(
+                      "block font-[family-name:var(--font-display)] text-[clamp(26px,4.4vw,54px)] font-light leading-none tracking-[-0.02em] transition-colors duration-300",
+                      isActive && "text-accent"
+                    )}
+                  >
+                    {s.name}
+                  </span>
+                  <span className="mt-3 block max-w-[34ch] text-[15px] text-muted-foreground">{s.desc}</span>
                 </span>
-              </span>
-            </button>
-          </li>
-        ))}
+                <span className="col-start-3 hidden items-center gap-2 whitespace-nowrap text-[13px] uppercase tracking-[0.12em] text-muted-foreground transition-colors group-hover:text-accent sm:inline-flex">
+                  Ver
+                  <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                    ↗
+                  </span>
+                </span>
+              </button>
+            </li>
+          );
+        })}
       </ul>
 
       <AnimatePresence>
@@ -127,7 +166,7 @@ export default function Services() {
               <button
                 onClick={() => setOpen(null)}
                 aria-label="Fechar"
-                className="absolute right-5 top-5 flex h-10 w-10 items-center justify-center rounded-full border border-border text-xl leading-none transition-colors hover:border-foreground"
+                className="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full border border-border text-xl leading-none transition-colors hover:border-foreground"
               >
                 ×
               </button>
