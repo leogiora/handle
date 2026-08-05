@@ -2,17 +2,17 @@
 
 /* ---- Tema: luxo minimalista claro + tokens shadcn ---- */
 @theme {
-  --color-background: #f4f2ed;   /* porcelana */
-  --color-foreground: #1a1917;   /* tinta */
-  --color-card: #fbfaf7;
-  --color-card-foreground: #1a1917;
-  --color-muted: #ece9e2;
-  --color-muted-foreground: #8a867c;
-  --color-secondary: #eae7df;
-  --color-secondary-foreground: #1a1917;
-  --color-border: #dcd8ce;
-  --color-accent: #9a7b4f;       /* bronze/champagne */
-  --color-ink-soft: #46443e;
+  --color-background: oklch(96.13% 0.0070 88.64);   /* porcelana */
+  --color-foreground: oklch(21.38% 0.0042 84.59);   /* tinta */
+  --color-card: oklch(98.50% 0.0041 91.45);
+  --color-card-foreground: oklch(21.38% 0.0042 84.59);
+  --color-muted: oklch(93.44% 0.0099 87.47);
+  --color-muted-foreground: oklch(54.00% 0.0155 88.73);  /* darkened from 62% for WCAG AA on small text */
+  --color-secondary: oklch(92.81% 0.0112 89.73);
+  --color-secondary-foreground: oklch(21.38% 0.0042 84.59);
+  --color-border: oklch(88.26% 0.0142 88.69);
+  --color-accent: oklch(54.00% 0.0716 75.42);       /* bronze/champagne, darkened for WCAG AA on small text */
+  --color-ink-soft: oklch(38.66% 0.0103 91.62);
 
   --font-display: var(--font-fraunces), Georgia, serif;
   --font-body: var(--font-inter), system-ui, sans-serif;
