@@ -111,11 +111,11 @@ export default function Services() {
               <button
                 onClick={() => setOpen(i)}
                 className={clsx(
-                  "group grid w-full grid-cols-[40px_1fr] items-baseline gap-6 border-b border-border py-[clamp(24px,3vw,40px)] text-left transition-[padding] duration-[400ms] ease-[var(--ease-lux)] hover:pl-6 sm:grid-cols-[64px_1fr_auto]",
+                  "group grid w-full grid-cols-[56px_1fr] items-baseline gap-6 border-b border-border py-[clamp(24px,3vw,40px)] text-left transition-[padding] duration-[400ms] ease-[var(--ease-lux)] hover:pl-6 sm:grid-cols-[80px_1fr_auto]",
                   isActive && "pl-6"
                 )}
               >
-                <span className="text-[13px] tracking-[0.1em] text-muted-foreground">
+                <span className="font-[family-name:var(--font-display)] text-[clamp(20px,3vw,32px)] leading-none tracking-[-0.01em] text-accent">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span className="col-start-2">

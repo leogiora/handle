@@ -40,7 +40,27 @@ export default function Hero() {
             <motion.span variants={line} custom={i} initial="hidden" animate="show" className="block">
               {i === 1 ? (
                 <>
-                  feitos com <em>a mesma mão.</em>
+                  feitos com{" "}
+                  <em className="relative inline-block">
+                    a mesma mão.
+                    <svg
+                      aria-hidden
+                      viewBox="0 0 300 20"
+                      preserveAspectRatio="none"
+                      className="pointer-events-none absolute -bottom-1 left-0 h-[0.22em] w-full sm:-bottom-2"
+                    >
+                      <motion.path
+                        d="M2,12 C40,3 70,19 110,10 C150,1 190,17 230,9 C255,4 276,13 298,7"
+                        stroke="currentColor"
+                        strokeWidth={7}
+                        strokeLinecap="round"
+                        fill="none"
+                        initial={{ pathLength: 0, opacity: 0 }}
+                        animate={{ pathLength: 1, opacity: 1 }}
+                        transition={{ duration: 0.7, ease: EASE, delay: 1.05 }}
+                      />
+                    </svg>
+                  </em>
                 </>
               ) : (
                 text
