@@ -4,7 +4,7 @@ export default function Nav() {
       className="fixed inset-x-0 top-0 z-50 flex items-center gap-8 border-b border-border/60 bg-background/80 px-5 py-5 backdrop-blur-md sm:px-14"
     >
       <a href="#top" className="font-[family-name:var(--font-display)] text-xl tracking-tight">
-        ÓRBITA<sup className="text-[0.5em] -top-[0.7em] relative">®</sup>
+        HANDLE<sup className="text-[0.5em] -top-[0.7em] relative">®</sup>
       </a>
       <nav aria-label="Principal" className="ml-auto hidden gap-7 text-sm text-[color:var(--color-ink-soft)] sm:flex">
         {[

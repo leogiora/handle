@@ -17,7 +17,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "ÓRBITA — Estúdio digital",
+  title: "HANDLE — Estúdio digital",
   description:
     "Estúdio digital independente: landing pages, frontend, backend, UI/UX, edição de vídeo, captação e marketing. Design, código e imagem com acabamento de estúdio.",
 };

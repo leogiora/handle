@@ -178,7 +178,7 @@ const EmailBadge = () => {
   return (
     <a
       ref={ref}
-      href="mailto:leogiora@hotmail.com?subject=Novo%20projeto%20—%20ÓRBITA"
+      href="mailto:leogiora@hotmail.com?subject=Novo%20projeto%20—%20HANDLE"
       className="block w-[220px] sm:w-[260px] h-auto cursor-pointer"
       onMouseMove={onMouseMove}
       onMouseLeave={onMouseLeave}
@@ -208,7 +208,7 @@ const EmailBadge = () => {
           <rect width="260" height="54" rx="10" fill="#eae7df" />
           <rect x="4" y="4" width="252" height="46" rx="8" fill="transparent" stroke="#dcd8ce" strokeWidth="1" />
           <text fontFamily="var(--font-body)" fontSize="8" fontWeight="bold" letterSpacing="1.5" fill="#726e65" x="150" y="20" textAnchor="middle">
-            ÓRBITA · ESTÚDIO DIGITAL
+            HANDLE · ESTÚDIO DIGITAL
           </text>
           <text fontFamily="var(--font-display)" fontSize="17" fontWeight="500" fill="#1a1917" x="150" y="40" textAnchor="middle">
             Enviar e-mail →
