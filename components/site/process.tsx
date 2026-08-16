@@ -58,13 +58,13 @@ export default function Process() {
   }, []);
 
   return (
-    <section id="processo" className="mx-auto max-w-[1240px] px-5 py-[clamp(90px,13vw,200px)] sm:px-14">
+    <section id="processo" className="section-invert mx-auto max-w-[1240px] px-5 py-[clamp(90px,13vw,200px)] sm:px-14">
       <div className="mb-[clamp(48px,7vw,96px)]">
         <Reveal as="span" className="mb-6 block text-xs font-medium uppercase tracking-[0.22em] text-muted-foreground">
           003 — Processo
         </Reveal>
         <Reveal>
-          <h2 className="text-[clamp(30px,5.4vw,72px)] font-light leading-[1.05] tracking-[-0.02em]">
+          <h2 className="text-[clamp(30px,5.4vw,72px)] leading-[1.05] tracking-[-0.02em]">
             Do briefing ao no ar,
             <br />
             sem ruído.

@@ -34,7 +34,7 @@ export default function Hero() {
         Estúdio digital independente
       </motion.p>
 
-      <h1 className="mt-6 text-[clamp(38px,8.2vw,118px)] font-light leading-[1.02] tracking-[-0.03em]">
+      <h1 className="mt-6 text-[clamp(38px,8.2vw,118px)] leading-[1.02] tracking-[-0.03em]">
         {["Design, código e imagem", "feitos com  a mesma mão."].map((text, i) => (
           <span key={i} className="block overflow-hidden pb-[0.18em] -mb-[0.18em]">
             <motion.span variants={line} custom={i} initial="hidden" animate="show" className="block">
@@ -63,7 +63,7 @@ export default function Hero() {
             primeiro traço ao no ar.
           </p>
           <div className="flex shrink-0 items-baseline gap-2.5 border-l border-border pl-6">
-            <span className="font-[family-name:var(--font-display)] text-[clamp(30px,3.4vw,42px)] font-light leading-none text-accent">
+            <span className="font-[family-name:var(--font-display)] text-[clamp(30px,3.4vw,42px)] leading-none text-accent">
               5
             </span>
             <span className="max-w-[9ch] text-[11px] uppercase leading-tight tracking-[0.14em] text-muted-foreground">

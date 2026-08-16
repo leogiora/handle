@@ -89,13 +89,13 @@ export default function Services() {
   }, []);
 
   return (
-    <section id="servicos" className="mx-auto max-w-[1240px] px-5 py-[clamp(90px,13vw,200px)] sm:px-14">
+    <section id="servicos" className="section-invert mx-auto max-w-[1240px] px-5 py-[clamp(90px,13vw,200px)] sm:px-14">
       <div className="mb-[clamp(48px,7vw,96px)]">
         <Reveal as="span" className="mb-6 block text-xs font-medium uppercase tracking-[0.22em] text-muted-foreground">
           001 — Serviços
         </Reveal>
         <Reveal>
-          <h2 className="text-[clamp(30px,5.4vw,72px)] font-light leading-[1.05] tracking-[-0.02em]">
+          <h2 className="text-[clamp(30px,5.4vw,72px)] leading-[1.05] tracking-[-0.02em]">
             Sete disciplinas,
             <br />
             uma só responsabilidade.
@@ -121,7 +121,7 @@ export default function Services() {
                 <span className="col-start-2">
                   <span
                     className={clsx(
-                      "block font-[family-name:var(--font-display)] text-[clamp(26px,4.4vw,54px)] font-light leading-none tracking-[-0.02em] transition-colors duration-300",
+                      "block font-[family-name:var(--font-display)] text-[clamp(26px,4.4vw,54px)] leading-none tracking-[-0.02em] transition-colors duration-300",
                       isActive && "text-accent"
                     )}
                   >
@@ -173,7 +173,7 @@ export default function Services() {
               <span className="text-[13px] tracking-[0.12em] text-accent">
                 {String(SERVICES.indexOf(svc) + 1).padStart(2, "0")} — Serviço
               </span>
-              <h3 className="mt-3 font-[family-name:var(--font-display)] text-[clamp(28px,5vw,44px)] font-light tracking-[-0.02em]">
+              <h3 className="mt-3 font-[family-name:var(--font-display)] text-[clamp(28px,5vw,44px)] tracking-[-0.02em]">
                 {svc.name}
               </h3>
               <p className="mb-7 mt-4 text-[17px] text-[color:var(--color-ink-soft)]">{svc.lead}</p>

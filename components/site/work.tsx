@@ -10,7 +10,7 @@ export default function Work() {
             002 — Trabalho
           </Reveal>
           <Reveal>
-            <h2 className="text-[clamp(30px,5.4vw,72px)] font-light leading-[1.05] tracking-[-0.02em]">
+            <h2 className="text-[clamp(30px,5.4vw,72px)] leading-[1.05] tracking-[-0.02em]">
               Uma amostra
               <br />
               do que sai daqui.

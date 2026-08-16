@@ -320,13 +320,13 @@ export default function Cta() {
   return (
     <section
       id="contato"
-      className="mx-auto flex max-w-[1240px] flex-col items-center px-5 py-[clamp(90px,13vw,200px)] text-center sm:px-14"
+      className="section-accent mx-auto flex max-w-[1240px] flex-col items-center px-5 py-[clamp(90px,13vw,200px)] text-center sm:px-14"
     >
       <Reveal as="span" className="text-xs font-medium uppercase tracking-[0.22em] text-muted-foreground">
         004 — Contato
       </Reveal>
       <Reveal>
-        <h2 className="my-6 text-[clamp(38px,8vw,104px)] font-light leading-[1.02] tracking-[-0.03em]">
+        <h2 className="my-6 text-[clamp(38px,8vw,104px)] leading-[1.02] tracking-[-0.03em]">
           Vamos tirar
           <br />
           sua ideia do papel?

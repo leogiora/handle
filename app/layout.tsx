@@ -1,12 +1,19 @@
 import type { Metadata } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import { Anton, Inter, Permanent_Marker } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/smooth-scroll";
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+const anton = Anton({
+  weight: "400",
+  variable: "--font-anton",
   subsets: ["latin"],
-  style: ["normal", "italic"],
+  display: "swap",
+});
+
+const permanentMarker = Permanent_Marker({
+  weight: "400",
+  variable: "--font-permanent-marker",
+  subsets: ["latin"],
   display: "swap",
 });
 
@@ -26,7 +33,10 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt-BR" className={`${fraunces.variable} ${inter.variable} antialiased`}>
+    <html
+      lang="pt-BR"
+      className={`${anton.variable} ${permanentMarker.variable} ${inter.variable} antialiased`}
+    >
       <body>
         <div className="atmos" aria-hidden="true">
           <span className="atmos__light" />
