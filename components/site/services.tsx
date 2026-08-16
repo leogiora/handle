@@ -161,7 +161,7 @@ export default function Services() {
               animate={{ y: 0, opacity: 1, scale: 1 }}
               exit={{ y: 30, opacity: 0 }}
               transition={{ type: "spring", duration: 0.55, bounce: 0.12 }}
-              className="relative w-full max-w-[620px] rounded-t-2xl border border-border bg-background p-[clamp(28px,5vw,48px)] shadow-[0_50px_120px_-30px_rgba(33,29,24,0.4)] sm:rounded-2xl"
+              className="relative w-full max-w-[620px] rounded-t-2xl border border-border bg-background p-[clamp(28px,5vw,48px)] shadow-[0_50px_120px_-30px_rgba(0,0,0,0.4)] sm:rounded-2xl"
             >
               <button
                 onClick={() => setOpen(null)}
