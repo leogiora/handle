@@ -318,28 +318,27 @@ const EmailBadge = () => {
 
 export default function Cta() {
   return (
-    <section
-      id="contato"
-      className="section-accent mx-auto flex max-w-[1240px] flex-col items-center px-5 py-[clamp(90px,13vw,200px)] text-center sm:px-14"
-    >
-      <Reveal as="span" className="text-xs font-medium uppercase tracking-[0.22em] text-muted-foreground">
-        004 — Contato
-      </Reveal>
-      <Reveal>
-        <h2 className="my-6 text-[clamp(38px,8vw,104px)] leading-[1.02] tracking-[-0.03em]">
-          Vamos tirar
-          <br />
-          sua ideia do papel?
-        </h2>
-      </Reveal>
-      <Reveal delay={0.08}>
-        <p className="mb-11 max-w-[44ch] text-[clamp(16px,1.4vw,19px)] text-[color:var(--color-ink-soft)]">
-          Conte o objetivo em duas linhas. Respondo com um caminho e um prazo.
-        </p>
-      </Reveal>
-      <Reveal delay={0.14}>
-        <EmailBadge />
-      </Reveal>
+    <section id="contato" className="section-accent">
+      <div className="mx-auto flex max-w-[1240px] flex-col items-center px-5 py-[clamp(90px,13vw,200px)] text-center sm:px-14">
+        <Reveal as="span" className="text-xs font-medium uppercase tracking-[0.22em] text-muted-foreground">
+          004 — Contato
+        </Reveal>
+        <Reveal>
+          <h2 className="my-6 text-[clamp(38px,8vw,104px)] leading-[1.02] tracking-[-0.03em]">
+            Vamos tirar
+            <br />
+            sua ideia do papel?
+          </h2>
+        </Reveal>
+        <Reveal delay={0.08}>
+          <p className="mb-11 max-w-[44ch] text-[clamp(16px,1.4vw,19px)] text-[color:var(--color-ink-soft)]">
+            Conte o objetivo em duas linhas. Respondo com um caminho e um prazo.
+          </p>
+        </Reveal>
+        <Reveal delay={0.14}>
+          <EmailBadge />
+        </Reveal>
+      </div>
     </section>
   );
 }

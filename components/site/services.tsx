@@ -89,7 +89,8 @@ export default function Services() {
   }, []);
 
   return (
-    <section id="servicos" className="section-invert mx-auto max-w-[1240px] px-5 py-[clamp(90px,13vw,200px)] sm:px-14">
+    <section id="servicos" className="section-invert">
+      <div className="mx-auto max-w-[1240px] px-5 py-[clamp(90px,13vw,200px)] sm:px-14">
       <div className="mb-[clamp(48px,7vw,96px)]">
         <Reveal as="span" className="mb-6 block text-xs font-medium uppercase tracking-[0.22em] text-muted-foreground">
           001 — Serviços
@@ -140,6 +141,7 @@ export default function Services() {
           );
         })}
       </ul>
+      </div>
 
       <AnimatePresence>
         {svc && (
