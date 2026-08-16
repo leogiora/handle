@@ -2,7 +2,8 @@
 
 import { motion } from "framer-motion";
 
-// Reveal na entrada em viewport. Respeita prefers-reduced-motion via framer.
+// Reveal na entrada em viewport. Respeita prefers-reduced-motion via
+// MotionConfig (reducedMotion="user") em smooth-scroll.tsx.
 export default function Reveal({
   children,
   className,
