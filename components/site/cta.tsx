@@ -179,6 +179,7 @@ const EmailBadge = () => {
     <a
       ref={ref}
       href="mailto:leogiora@hotmail.com?subject=Novo%20projeto%20—%20HANDLE"
+      aria-label="Enviar e-mail para leogiora@hotmail.com"
       className="block w-[220px] sm:w-[260px] h-auto cursor-pointer"
       onMouseMove={onMouseMove}
       onMouseLeave={onMouseLeave}
@@ -203,20 +204,21 @@ const EmailBadge = () => {
               <rect width="260" height="54" fill="white" rx="10" />
             </mask>
           </defs>
-          {/* Colors frozen as literal hex (not theme tokens) — this badge is
-              intentionally exempt from palette changes, see docs/superpowers/specs. */}
-          <rect width="260" height="54" rx="10" fill="#eae7df" />
-          <rect x="4" y="4" width="252" height="46" rx="8" fill="transparent" stroke="#dcd8ce" strokeWidth="1" />
-          <text fontFamily="var(--font-body)" fontSize="8" fontWeight="bold" letterSpacing="1.5" fill="#726e65" x="150" y="20" textAnchor="middle">
+          {/* O emblema é um objeto "cartão" físico — sempre claro, mesmo
+              dentro de uma seção bordô, pra continuar visível e destacado.
+              Valores calcados no tema claro (:root), não hex arbitrário. */}
+          <rect width="260" height="54" rx="10" fill="oklch(98.50% 0.0030 18.5)" />
+          <rect x="4" y="4" width="252" height="46" rx="8" fill="transparent" stroke="oklch(89.00% 0.0070 18.5)" strokeWidth="1" />
+          <text fontFamily="var(--font-body)" fontSize="8" fontWeight="bold" letterSpacing="1.5" fill="oklch(48.00% 0.0100 18.5)" x="150" y="20" textAnchor="middle">
             HANDLE · ESTÚDIO DIGITAL
           </text>
-          <text fontFamily="var(--font-display)" fontSize="17" fontWeight="500" fill="#1a1917" x="150" y="40" textAnchor="middle">
+          <text fontFamily="var(--font-display)" fontSize="17" fontWeight="500" fill="oklch(0% 0 0)" x="150" y="40" textAnchor="middle">
             Enviar e-mail →
           </text>
-          <g transform="translate(8, 9)" fill="none" stroke="#46443e">
-            <circle cx="18" cy="18" r="7.5" fill="#46443e" stroke="none" />
+          <g transform="translate(8, 9)" fill="none" stroke="oklch(0% 0 0)">
+            <circle cx="18" cy="18" r="7.5" fill="oklch(0% 0 0)" stroke="none" />
             <ellipse cx="18" cy="18" rx="16" ry="6" strokeWidth="1.5" transform="rotate(-24 18 18)" />
-            <circle cx="30.5" cy="10.5" r="2" fill="#87693d" stroke="none" />
+            <circle cx="30.5" cy="10.5" r="2" fill="oklch(33.88% 0.1358 18.5)" stroke="none" />
           </g>
           <g style={{ mixBlendMode: "overlay" }} mask="url(#badgeMask)">
             <g style={{
@@ -226,7 +228,7 @@ const EmailBadge = () => {
               animation: disableOverlayAnimation ? "none" : "overlayAnimation1 5s infinite",
               willChange: "transform"
             }}>
-              <polygon points="0,0 260,54 260,0 0,54" fill="hsl(28, 45%, 42%)" filter="url(#blur1)" opacity="0.5" />
+              <polygon points="0,0 260,54 260,0 0,54" fill="hsl(345, 45%, 42%)" filter="url(#blur1)" opacity="0.5" />
             </g>
             <g style={{
               transform: `rotate(${firstOverlayPosition + 10}deg)`,
@@ -235,7 +237,7 @@ const EmailBadge = () => {
               animation: disableOverlayAnimation ? "none" : "overlayAnimation2 5s infinite",
               willChange: "transform"
             }}>
-              <polygon points="0,0 260,54 260,0 0,54" fill="hsl(35, 55%, 55%)" filter="url(#blur1)" opacity="0.5" />
+              <polygon points="0,0 260,54 260,0 0,54" fill="hsl(345, 55%, 55%)" filter="url(#blur1)" opacity="0.5" />
             </g>
             <g style={{
               transform: `rotate(${firstOverlayPosition + 20}deg)`,
@@ -244,7 +246,7 @@ const EmailBadge = () => {
               animation: disableOverlayAnimation ? "none" : "overlayAnimation3 5s infinite",
               willChange: "transform"
             }}>
-              <polygon points="0,0 260,54 260,0 0,54" fill="hsl(42, 65%, 70%)" filter="url(#blur1)" opacity="0.5" />
+              <polygon points="0,0 260,54 260,0 0,54" fill="hsl(345, 65%, 70%)" filter="url(#blur1)" opacity="0.5" />
             </g>
             <g style={{
               transform: `rotate(${firstOverlayPosition + 30}deg)`,
@@ -253,7 +255,7 @@ const EmailBadge = () => {
               animation: disableOverlayAnimation ? "none" : "overlayAnimation4 5s infinite",
               willChange: "transform"
             }}>
-              <polygon points="0,0 260,54 260,0 0,54" fill="hsl(24, 38%, 48%)" filter="url(#blur1)" opacity="0.5" />
+              <polygon points="0,0 260,54 260,0 0,54" fill="hsl(345, 38%, 48%)" filter="url(#blur1)" opacity="0.5" />
             </g>
             <g style={{
               transform: `rotate(${firstOverlayPosition + 40}deg)`,
@@ -262,7 +264,7 @@ const EmailBadge = () => {
               animation: disableOverlayAnimation ? "none" : "overlayAnimation5 5s infinite",
               willChange: "transform"
             }}>
-              <polygon points="0,0 260,54 260,0 0,54" fill="hsl(45, 70%, 78%)" filter="url(#blur1)" opacity="0.5" />
+              <polygon points="0,0 260,54 260,0 0,54" fill="hsl(345, 70%, 78%)" filter="url(#blur1)" opacity="0.5" />
             </g>
             <g style={{
               transform: `rotate(${firstOverlayPosition + 50}deg)`,
@@ -271,7 +273,7 @@ const EmailBadge = () => {
               animation: disableOverlayAnimation ? "none" : "overlayAnimation6 5s infinite",
               willChange: "transform"
             }}>
-              <polygon points="0,0 260,54 260,0 0,54" fill="hsl(32, 30%, 33%)" filter="url(#blur1)" opacity="0.5" />
+              <polygon points="0,0 260,54 260,0 0,54" fill="hsl(345, 30%, 33%)" filter="url(#blur1)" opacity="0.5" />
             </g>
             <g style={{
               transform: `rotate(${firstOverlayPosition + 60}deg)`,
@@ -280,7 +282,7 @@ const EmailBadge = () => {
               animation: disableOverlayAnimation ? "none" : "overlayAnimation7 5s infinite",
               willChange: "transform"
             }}>
-              <polygon points="0,0 260,54 260,0 0,54" fill="hsl(38, 50%, 60%)" filter="url(#blur1)" opacity="0.5" />
+              <polygon points="0,0 260,54 260,0 0,54" fill="hsl(345, 50%, 60%)" filter="url(#blur1)" opacity="0.5" />
             </g>
             <g style={{
               transform: `rotate(${firstOverlayPosition + 70}deg)`,
@@ -337,6 +339,14 @@ export default function Cta() {
         </Reveal>
         <Reveal delay={0.14}>
           <EmailBadge />
+        </Reveal>
+        <Reveal delay={0.2}>
+          <a
+            href="mailto:leogiora@hotmail.com?subject=Novo%20projeto%20—%20HANDLE"
+            className="mt-4 inline-block text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
+          >
+            ou copie: leogiora@hotmail.com
+          </a>
         </Reveal>
       </div>
     </section>

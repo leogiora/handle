@@ -62,7 +62,51 @@ export default function Services() {
   const [open, setOpen] = useState<number | null>(null);
   const [scrollActive, setScrollActive] = useState<number | null>(null);
   const itemRefs = useRef<Array<HTMLLIElement | null>>([]);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const lastTriggerRef = useRef<HTMLElement | null>(null);
   const svc = open !== null ? SERVICES[open] : null;
+
+  const openService = (i: number) => {
+    lastTriggerRef.current = document.activeElement as HTMLElement;
+    setOpen(i);
+  };
+
+  // Escape fecha, Tab fica preso no diálogo enquanto aberto, e o foco
+  // volta pro botão que abriu ao fechar — por qualquer caminho (Escape,
+  // clique no fundo, botão fechar ou o CTA lá dentro).
+  useEffect(() => {
+    if (open === null) return;
+
+    dialogRef.current?.focus();
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(null);
+        return;
+      }
+      if (e.key === "Tab" && dialogRef.current) {
+        const focusable = dialogRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      lastTriggerRef.current?.focus();
+    };
+  }, [open]);
 
   // Scroll-driven equivalent of the hover affordance below, so touch
   // devices (no hover) get the same "which service is this" signal
@@ -110,7 +154,7 @@ export default function Services() {
           return (
             <li key={s.name} ref={(el) => { itemRefs.current[i] = el; }}>
               <button
-                onClick={() => setOpen(i)}
+                onClick={() => openService(i)}
                 className={clsx(
                   "group grid w-full grid-cols-[56px_1fr] items-baseline gap-6 border-b border-border py-[clamp(24px,3vw,40px)] text-left transition-[padding] duration-[400ms] ease-[var(--ease-lux)] hover:pl-6 sm:grid-cols-[80px_1fr_auto]",
                   isActive && "pl-6"
@@ -155,9 +199,11 @@ export default function Services() {
           >
             <div className="absolute inset-0 bg-foreground/30 backdrop-blur-[3px]" />
             <motion.div
+              ref={dialogRef}
               role="dialog"
               aria-modal="true"
               aria-label={svc.name}
+              tabIndex={-1}
               onClick={(e) => e.stopPropagation()}
               initial={{ y: 40, opacity: 0, scale: 0.98 }}
               animate={{ y: 0, opacity: 1, scale: 1 }}

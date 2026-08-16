@@ -9,7 +9,8 @@ interface Card {
 }
 
 // ponytail: conteúdo placeholder (grayscale combina com a paleta e nunca quebra).
-// Troque por projetos reais quando tiver.
+// Troque por projetos reais quando tiver — inclusive o link de "Ver", removido
+// abaixo porque não existe página de caso real pra apontar ainda.
 const cardData = {
   1: {
     title: "Vértice",
@@ -48,21 +49,14 @@ function CardContent({ contentType }: { contentType: 1 | 2 | 3 }) {
 
   return (
     <div className="flex h-full w-full flex-col gap-4">
-      <div className="flex h-[200px] w-full items-center justify-center overflow-hidden rounded-xl outline -outline-offset-1 outline-black/10">
+      <div className="flex h-[200px] w-full items-center justify-center overflow-hidden rounded-xl outline -outline-offset-1 outline-border">
         <img src={data.image} alt={data.title} className="h-full w-full select-none object-cover" />
       </div>
-      <div className="flex w-full items-center justify-between gap-2 px-3 pb-6">
+      <div className="flex w-full items-center gap-2 px-3 pb-6">
         <div className="flex min-w-0 flex-1 flex-col">
-          <span className="truncate font-medium text-[#1a1917]">{data.title}</span>
-          <span className="text-[#726e65]">{data.description}</span>
+          <span className="truncate font-medium text-foreground">{data.title}</span>
+          <span className="text-muted-foreground">{data.description}</span>
         </div>
-        {/* Colors frozen as literal hex — this card stack is exempt from palette changes. */}
-        <button className="flex h-11 shrink-0 cursor-pointer select-none items-center gap-0.5 rounded-full bg-[#1a1917] pl-4 pr-3 text-sm font-medium text-[#f4f2ed]">
-          Ver
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="square">
-            <path d="M9.5 18L15.5 12L9.5 6" />
-          </svg>
-        </button>
       </div>
     </div>
   );
@@ -82,7 +76,7 @@ function AnimatedCard({ card, index, isAnimating }: { card: Card; index: number;
       exit={exitAnim}
       transition={{ type: "spring", duration: 1, bounce: 0 }}
       style={{ zIndex, left: "50%", x: "-50%", bottom: 0 }}
-      className="absolute flex h-[280px] w-[324px] items-center justify-center overflow-hidden rounded-t-xl border-x border-t border-[#dcd8ce] bg-[#fbfaf7] p-1 shadow-lg will-change-transform sm:w-[512px]"
+      className="absolute flex h-[280px] w-[324px] items-center justify-center overflow-hidden rounded-t-xl border-x border-t border-border bg-card p-1 shadow-lg will-change-transform sm:w-[512px]"
     >
       <CardContent contentType={card.contentType} />
     </motion.div>
@@ -112,10 +106,10 @@ export default function AnimatedCardStack() {
         </AnimatePresence>
       </div>
 
-      <div className="relative z-10 -mt-px flex w-full items-center justify-center border-t border-[#dcd8ce] py-4">
+      <div className="relative z-10 -mt-px flex w-full items-center justify-center border-t border-border py-4">
         <button
           onClick={handleAnimate}
-          className="flex h-11 cursor-pointer select-none items-center justify-center gap-1 overflow-hidden rounded-lg border border-[#dcd8ce] bg-[#f4f2ed] px-3 font-medium text-[#1a1917] transition-all hover:bg-[#eae7df]/80 active:scale-[0.98]"
+          className="flex h-11 cursor-pointer select-none items-center justify-center gap-1 overflow-hidden rounded-lg border border-border bg-card px-3 font-medium text-foreground transition-all hover:bg-secondary active:scale-[0.98]"
         >
           Próximo trabalho
         </button>
