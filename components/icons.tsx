@@ -7,7 +7,7 @@ import {
   WarningCircle,
   X,
 } from "@phosphor-icons/react/ssr";
-import { H } from "./marca";
+import { ANDLE, H } from "./marca";
 
 // One icon family (Phosphor, bold) at one weight across the page.
 
@@ -105,7 +105,7 @@ export const Logo = ({ className = "" }: { className?: string }) => (
     <path
       fillRule="evenodd"
       transform="translate(248 48) scale(0.96)"
-      d="M0 0 L22 0 L22 39 L58 39 L58 0 L80 0 L80 100 L58 100 L58 61 L22 61 L22 100 L0 100 Z M102 100 L102 18 L120 0 L164 0 L182 18 L182 100 L160 100 L160 64 L124 64 L124 100 Z M124 22 L160 22 L160 42 L124 42 Z M204 100 L204 0 L228.5 0 L262 58 L262 0 L284 0 L284 100 L259.5 100 L226 42 L226 100 Z M306 0 L364 0 L386 22 L386 78 L364 100 L306 100 Z M328 22 L356 22 L364 30 L364 70 L356 78 L328 78 Z M408 0 L430 0 L430 78 L472 78 L472 100 L408 100 Z M494 0 L558 0 L558 22 L516 22 L516 39 L550 39 L550 61 L516 61 L516 78 L558 78 L558 100 L494 100 Z"
+      d={`M0 0 L22 0 L22 39 L58 39 L58 0 L80 0 L80 100 L58 100 L58 61 L22 61 L22 100 L0 100 Z ${ANDLE}`}
     />
   </svg>
 );

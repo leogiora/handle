@@ -4,9 +4,19 @@ import { Arrow, Play } from "./icons";
 
 const reels = [
   {
-    src: "andro-lista",
+    src: "andro-tempo",
     nome: "AndroClinic",
-    feito: "A lista se marca sozinha enquanto o médico conta.",
+    feito: "Barras e listas que se completam conforme o médico explica.",
+  },
+  {
+    src: "meno-live",
+    nome: "Menopausa Cancelada",
+    feito: "Corte de uma live, com número grande na tela e cenas de apoio.",
+  },
+  {
+    src: "andro-roma",
+    nome: "AndroClinic em Roma",
+    feito: "O Coliseu vira o gancho do anúncio, em tela dividida.",
   },
   {
     src: "meno-ano-novo",
@@ -15,24 +25,23 @@ const reels = [
       "Legenda que acende na palavra, tela dividida e etiquetas no ritmo de quem fala.",
   },
   {
+    src: "andro-milao",
+    nome: "AndroClinic em Milão",
+    feito: "A catedral abre o anúncio, e as cenas de apoio contam o resto.",
+  },
+  {
     src: "andro-cidade",
     nome: "AndroClinic",
     feito:
       "A mensagem do paciente, a contagem e o mapa do Brasil entram junto com a fala.",
   },
   {
-    src: "andro-mito",
+    src: "andro-lista",
     nome: "AndroClinic",
-    feito:
-      "O estrago do mito em cinco itens, um por vez, com imagens de apoio.",
-  },
-  {
-    src: "andro-tempo",
-    nome: "AndroClinic",
-    feito: "Barras e listas que se completam conforme o médico explica.",
+    feito: "A lista se marca sozinha enquanto o médico conta.",
   },
 ];
-const MEIO = 2;
+const MEIO = 3;
 
 // A curved row of screens: the one in the middle faces you, the others turn away (CSS, .parede)
 export default function Reels() {

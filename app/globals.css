@@ -23,6 +23,7 @@
 }
 
 :root {
+  --canto: clamp(2rem, 4vw, 4rem);
   --t: cubic-bezier(0.32, 0.72, 0, 1);
   --pousa: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -139,6 +140,7 @@ input {
     0 26px 44px -18px rgb(40 25 0 / 0.55);
 }
 .janela {
+  padding: 0.5rem; /* room for the focus ring */
   background: transparent;
   color: #fff;
   transition:
@@ -682,6 +684,187 @@ input {
   .parede {
     --larg: min(24vw, 42svh, 22rem);
   }
+}
+
+/* ---------- trabalhos em tela cheia (Mural.tsx) ---------- */
+.telas {
+  --h: 100svh;
+  --topo: 0px;
+  --raio: 2.5rem 2.5rem 0 0;
+  margin-top: clamp(3rem, 9svh, 6rem);
+  view-timeline: --telas block;
+  view-timeline-inset: var(--topo) 0px;
+}
+.telas li {
+  position: sticky;
+  top: var(--topo);
+  height: var(--h);
+}
+.telas-corpo {
+  position: relative;
+  display: flex;
+  height: 100%;
+  overflow: clip;
+  border-radius: var(--raio);
+  background: var(--color-ink);
+  transform-origin: 50% 0;
+}
+.telas-corpo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-ink);
+  opacity: 0;
+  pointer-events: none;
+}
+.obra {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: clip;
+  text-align: left;
+  cursor: pointer;
+}
+.obra:focus-visible {
+  outline-offset: -0.75rem;
+}
+.obra img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.obra-pe {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding: 16rem clamp(1.25rem, 4vw, 4rem) clamp(1.5rem, 5svh, 3.5rem);
+  background: linear-gradient(
+    to top,
+    rgb(8 7 4 / 0.9),
+    rgb(8 7 4 / 0.62) 38%,
+    transparent
+  );
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 8.2vw, 9rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.obra-pe small {
+  display: block;
+  margin-top: 1rem;
+  font-family: var(--font-sans);
+  font-size: clamp(1.0625rem, 1.4vw, 1.375rem);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+.obra-play {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 1rem;
+  border-radius: 99rem;
+  padding: 0.375rem 0.375rem 0.375rem 1.5rem;
+  background: var(--color-gold);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+}
+/* two tall videos share a screen, each on its own flat colour */
+.obra[data-alto] {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(1rem, 2.4vw, 2.5rem);
+  padding: clamp(5.5rem, 14svh, 8rem) clamp(1rem, 3vw, 3rem)
+    clamp(1.5rem, 5svh, 3.5rem);
+  background: #1c1a13;
+}
+.obra[data-alto]:first-child {
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
+.obra[data-alto] img {
+  width: auto;
+  height: calc(
+    var(--h) - clamp(5.5rem, 14svh, 8rem) - clamp(1.5rem, 5svh, 3.5rem)
+  );
+  max-width: 22vw;
+  border-radius: 1.75rem;
+}
+.obra[data-alto] .obra-pe {
+  position: static;
+  flex-direction: column;
+  align-items: start;
+  padding: 0;
+  background: none;
+  font-size: clamp(1.75rem, 4.6vw, 5.5rem);
+}
+.obra[data-alto]:first-child .obra-play {
+  background: var(--color-ink);
+  color: #fff;
+}
+.obra[data-alto]:first-child .obra-play > span {
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
+@media (hover: hover) {
+  .obra img {
+    transition: scale 1.4s var(--t);
+  }
+  .obra:hover img {
+    scale: 1.035;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .telas {
+    --h: min(125vw, 74svh);
+    --topo: 5.5rem;
+    --raio: 2rem;
+    padding-inline: 0.5rem;
+  }
+  .obra-pe {
+    flex-direction: column;
+    align-items: start;
+    padding: 9rem 1.25rem 1.25rem;
+  }
+  .obra[data-alto] {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: space-between;
+    padding: 0.75rem 0.75rem 1rem;
+  }
+  .obra[data-alto] img {
+    width: 100%;
+    max-width: none;
+    height: calc(var(--h) - 13.5rem);
+    object-position: 50% 20%;
+    border-radius: 1.375rem;
+  }
+}
+.cine {
+  width: min(94vw, calc((100dvh - 7rem) * 16 / 9), 90rem);
+  aspect-ratio: 16 / 9;
+  overflow: clip;
+  border-radius: 1.5rem;
+  background: #000;
+}
+.cine[data-alto] {
+  width: min(94vw, calc((100dvh - 7rem) * 9 / 16));
+  aspect-ratio: 9 / 16;
+}
+.cine > * {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
 }
 
 /* ---------- pastas de design (Folder.tsx) ---------- */
@@ -1290,14 +1473,105 @@ select.campo-form {
 }
 
 /* ---------- rodapé ---------- */
-.rodape {
-  padding-top: 3rem;
-  overflow: clip;
+/* the page is a sheet that slides up and uncovers the last scene */
+main {
+  position: relative;
+  z-index: 1;
+  background: var(--color-ink);
 }
-.rodape > a {
-  display: block;
-  margin: 2.5rem clamp(1.25rem, 3vw, 2.5rem) -3.2vw;
+main,
+main > :last-child {
+  border-radius: 0 0 var(--canto) var(--canto);
+}
+.rodape {
+  margin-top: calc(
+    var(--canto) * -1
+  ); /* yellow behind the sheet's round corners */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(1.75rem, 5svh, 4rem);
+  padding: calc(var(--canto) + 3rem) clamp(1.25rem, 3vw, 3rem)
+    max(1.25rem, env(safe-area-inset-bottom));
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
+.rodape ::selection {
+  background: var(--color-ink);
   color: var(--color-gold);
+}
+.rodape :focus-visible {
+  outline-color: var(--color-ink);
+}
+.rodape-alto,
+.rodape-pe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+}
+.rodape-alto p {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 4.4vw, 5.5rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.rodape-alto nav {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 0 clamp(1.5rem, 3vw, 3.5rem);
+}
+.rodape-alto a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 1.125rem;
+  font-weight: 500;
+  text-decoration: underline transparent 2px;
+  text-underline-offset: 0.35em;
+  transition: text-decoration-color 0.4s var(--t);
+}
+.rodape-alto a:hover {
+  text-decoration-color: currentColor;
+}
+.rodape-pe {
+  align-items: center;
+  font-weight: 500;
+}
+/* H and the other letters share height, stroke and spacing: 95.8 + 22 + 456 of 573.8 */
+.assinatura {
+  display: grid;
+  grid-template-columns: 16.7% 79.47%;
+  justify-content: space-between;
+}
+.assinatura span {
+  aspect-ratio: 184 / 192;
+  background: var(--color-ink);
+  mask: 0 0 / 100% 100% no-repeat;
+}
+.assinatura video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.6) contrast(1.15) saturate(1.25); /* still reads as a black H */
+}
+.assinatura svg {
+  width: 100%;
+  height: 100%;
+}
+@media (min-height: 36rem) {
+  .rodape {
+    position: sticky;
+    bottom: 0;
+  }
+  @media (min-aspect-ratio: 1/1) {
+    .rodape {
+      min-height: min(100svh + var(--canto), 66rem);
+      padding-top: calc(var(--canto) + max(6.5rem, 15svh));
+    }
+  }
 }
 
 /* ---------- rolagem (só CSS; sem suporte, a página fica parada e inteira) ---------- */
@@ -1320,6 +1594,34 @@ select.campo-form {
       animation: parede linear both;
       animation-timeline: view(inline);
     }
+    .telas li {
+      --passo: calc(100% / var(--n));
+    }
+    .telas-corpo,
+    .telas-corpo::after,
+    .obra > img {
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --telas;
+    }
+    .telas li:not(:last-child) .telas-corpo {
+      animation-name: recua;
+    }
+    .telas li:not(:last-child) .telas-corpo::after {
+      animation-name: escurece;
+    }
+    .telas-corpo,
+    .telas-corpo::after {
+      animation-range: exit-crossing calc(var(--i) * var(--passo)) exit-crossing
+        calc((var(--i) + 1) * var(--passo));
+    }
+    .telas .obra:not([data-alto]) > img {
+      animation-name: janela;
+    }
+    .telas .obra > img {
+      animation-range: exit-crossing calc((var(--i) - 1) * var(--passo))
+        exit-crossing calc(var(--i) * var(--passo));
+    }
     .pastas li {
       animation: pasta linear both;
       animation-timeline: view(block);
@@ -1340,7 +1642,8 @@ select.campo-form {
       --giro: -26deg;
     }
     .etapa-cena :is(.campo, .envio, .corte, .selo) {
-      animation: linear both;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: view(block);
       animation-range: cover 22% cover 46%;
     }
@@ -1360,11 +1663,6 @@ select.campo-form {
       animation-name: selo;
       animation-range: cover 24% cover 34%;
     }
-    .rodape > a {
-      animation: rodape linear both;
-      animation-timeline: view(block);
-      animation-range: entry;
-    }
   }
   .mesa-fila li {
     animation: espalha 0.9s var(--pousa) both;
@@ -1383,6 +1681,22 @@ select.campo-form {
   }
   to {
     transform: translateX(calc(-100% + 92vw));
+  }
+}
+@keyframes recua {
+  to {
+    transform: scale(0.9);
+  }
+}
+@keyframes escurece {
+  to {
+    opacity: 0.75;
+  }
+}
+/* the picture stays put while its screen slides over it */
+@keyframes janela {
+  from {
+    transform: translateY(-45%) scale(1.12);
   }
 }
 @keyframes parede {
@@ -1443,11 +1757,6 @@ select.campo-form {
   from {
     opacity: 0;
     transform: translateY(30%) rotate(calc((var(--i) - 1) * 9deg));
-  }
-}
-@keyframes rodape {
-  from {
-    transform: translateY(45%);
   }
 }
 

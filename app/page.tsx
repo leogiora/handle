@@ -2,11 +2,13 @@ import Camadas from "@/components/Camadas";
 import Folder from "@/components/Folder";
 import LeadForm from "@/components/LeadForm";
 import Letreiro from "@/components/Letreiro";
+import Mural from "@/components/Mural";
 import Nav from "@/components/Nav";
 import Palco from "@/components/Palco";
 import Reels from "@/components/Reels";
+import Rodape from "@/components/Rodape";
 import Stepper from "@/components/Stepper";
-import { Logo, Plus } from "@/components/icons";
+import { Plus } from "@/components/icons";
 
 const faq = [
   [
@@ -50,10 +52,23 @@ export default function Home() {
           <div className="sobe mx-auto max-w-[46rem] px-5 text-center">
             <h2 className="titulo-1">Corte bom se vê inteiro.</h2>
             <p className="mt-5 text-lg text-white/80 md:text-xl">
-              Cinco vídeos completos, com som. Do gancho até a chamada final.
+              Sete vídeos completos, com som. Do gancho até a chamada final.
             </p>
           </div>
           <Reels />
+        </section>
+
+        <section aria-labelledby="mural" className="pb-28 md:pb-44" id="telas">
+          <div className="sobe mx-auto max-w-[46rem] px-5 text-center">
+            <h2 id="mural" className="titulo-1">
+              Do YouTube ao cinema.
+            </h2>
+            <p className="mt-5 text-lg text-white/80 md:text-xl">
+              Canal, show, curta-metragem e espaço corporativo. Escolha um para
+              assistir.
+            </p>
+          </div>
+          <Mural />
         </section>
 
         <section aria-labelledby="design" className="pb-28 md:pb-44">
@@ -106,15 +121,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="rodape">
-        <div className="mx-auto flex max-w-[96rem] flex-col gap-3 px-5 text-white/75 md:flex-row md:justify-between md:px-10">
-          <span>Edição, motion e design. Florianópolis/SC</span>
-          <span>© {new Date().getFullYear()} Handle</span>
-        </div>
-        <a href="#topo" aria-label="Handle, voltar ao topo">
-          <Logo className="w-full" />
-        </a>
-      </footer>
+      <Rodape />
       <span aria-hidden className="grao" />
     </>
   );
