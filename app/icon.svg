@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"><title>Handle</title><g transform="translate(5.12 5.12) scale(0.96)">
+  
+  <rect width="256" height="256" rx="48" fill="#FFC800"/>
+  <path fill="#0A0A0A" fill-rule="evenodd" transform="translate(25.6 25.6) scale(0.8)" d="M32 32 H104 V104 H152 V32 H224 V224 H152 V152 H104 V224 H32 Z
+    M52 52 H84 V92 H52 Z M52 164 H84 V204 H52 Z M172 52 H204 V92 H172 Z M172 164 H204 V204 H172 Z"/>
+</g></svg>

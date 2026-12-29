@@ -1,102 +1,389 @@
 @import "tailwindcss";
 
-/* ---- Tema: Noir & Bordô — preto, branco e bordô, tokens shadcn ---- */
 @theme {
-  --color-background: oklch(100% 0 0);              /* branco puro #FFFFFF */
-  --color-foreground: oklch(0% 0 0);                 /* preto puro #000000 */
-  --color-card: oklch(98.50% 0.0030 18.5);
-  --color-card-foreground: oklch(0% 0 0);
-  --color-muted: oklch(94.50% 0.0050 18.5);
-  --color-muted-foreground: oklch(48.00% 0.0100 18.5);  /* 6.5:1+ no bg e no card */
-  --color-secondary: oklch(96.50% 0.0040 18.5);
-  --color-secondary-foreground: oklch(0% 0 0);
-  --color-border: oklch(89.00% 0.0070 18.5);
-  --color-accent: oklch(33.88% 0.1358 18.5);         /* bordô #6D001A, 12.6:1 no bg */
-  --color-ink-soft: oklch(22.00% 0.0150 18.5);       /* 17:1+ no bg */
-
-  --font-display: var(--font-anton), Arial Black, sans-serif;
-  --font-body: var(--font-inter), system-ui, sans-serif;
-  --font-script: var(--font-permanent-marker), cursive;
-
-  --ease-lux: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --color-gold: #ffc800;
+  --color-ink: #0a0a0a;
+  --color-raw: #26272a; /* o mundo "bruto": lado cinza da alça */
+  --color-mist: #e4e6e9;
+  --font-display: var(--font-anton), Impact, "Arial Narrow", sans-serif;
+  --font-sans: var(--font-geist), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --default-transition-duration: 300ms;
+  --default-transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* ---- Seções em cor cheia: redefinem os tokens localmente, componentes não mudam ---- */
-.section-invert {
-  --color-background: oklch(0% 0 0);
-  --color-foreground: oklch(100% 0 0);
-  --color-card: oklch(8% 0.0050 18.5);
-  --color-card-foreground: oklch(100% 0 0);
-  --color-secondary: oklch(12% 0.0050 18.5);
-  --color-secondary-foreground: oklch(100% 0 0);
-  --color-muted: oklch(16% 0.0060 18.5);
-  --color-muted-foreground: oklch(62% 0.0110 18.5);  /* 5.7:1 no bg, 5.6:1 no card */
-  --color-border: oklch(24% 0.0080 18.5);
-  --color-accent: oklch(65% 0.1600 18.5);  /* bordô clareado — o original (33.88%) só dá 1.67:1 no preto */
-  --color-ink-soft: oklch(85% 0.0080 18.5);  /* 13:1 */
-  background: var(--color-background);
-  color: var(--color-foreground);
-}
-
-.section-accent {
-  --color-background: oklch(33.88% 0.1358 18.5);  /* bordô #6D001A */
-  --color-foreground: oklch(100% 0 0);  /* 12.61:1 */
-  --color-card: oklch(38% 0.1300 18.5);
-  --color-card-foreground: oklch(100% 0 0);
-  --color-secondary: oklch(40% 0.1250 18.5);
-  --color-secondary-foreground: oklch(100% 0 0);
-  --color-muted: oklch(42% 0.1200 18.5);
-  --color-muted-foreground: oklch(80% 0.0400 18.5);  /* 6.6:1 */
-  --color-border: oklch(48% 0.1100 18.5);
-  --color-accent: oklch(100% 0 0);  /* bordô-sobre-bordô é ilegível, accent vira branco aqui */
-  --color-ink-soft: oklch(92% 0.0200 18.5);
-  background: var(--color-background);
-  color: var(--color-foreground);
-}
-
+/* scrolling lives in #scroller (layout.tsx) */
+html,
 body {
-  background: var(--color-background);
-  color: var(--color-foreground);
-  font-family: var(--font-body);
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  height: 100%;
+  overflow: hidden;
+}
+html {
+  background: var(--color-ink);
+  color: var(--color-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+#scroller {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(4rem + env(safe-area-inset-top)); /* sticky bar */
+  scrollbar-color: var(--color-gold) var(--color-ink);
+}
+a,
+button,
+summary,
+select,
+input {
+  touch-action: manipulation;
+}
+::selection {
+  background: var(--color-ink);
+  color: var(--color-gold);
+}
+.on-dark ::selection {
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
+.on-dark :focus-visible,
+.on-dark:focus-visible {
+  outline-color: var(--color-gold);
 }
 
-h1, h2, h3 { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.02em; }
-em { font-family: var(--font-script); font-style: normal; color: var(--color-accent); }
-
-::selection { background: var(--color-foreground); color: var(--color-background); }
-
-/* ---- Scrollbar ---- */
-html { scrollbar-width: thin; scrollbar-color: var(--color-accent) var(--color-background); }
-::-webkit-scrollbar { width: 10px; }
-::-webkit-scrollbar-track { background: var(--color-background); }
-::-webkit-scrollbar-thumb {
-  background: var(--color-accent);
-  border-radius: 99px;
-  border: 3px solid var(--color-background);
+@utility titulo {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  line-height: 1.22; /* Anton caps need the room: Ç above É would touch */
+  text-transform: uppercase;
+  text-wrap: balance;
 }
-::-webkit-scrollbar-thumb:hover { background: var(--color-foreground); }
-:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; border-radius: 3px; }
 
-/* ---- Atmosfera: luz que deriva + grão de filme ---- */
-.atmos { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-.atmos__light {
-  position: absolute; top: -20%; left: 50%; width: 90vmax; height: 90vmax; transform: translateX(-50%);
-  background: radial-gradient(circle at 50% 50%, rgba(109, 0, 26, 0.16), rgba(255, 255, 255, 0) 60%);
-  filter: blur(20px); animation: drift 22s ease-in-out infinite alternate;
+/* ---------- pasta de design (Folder.tsx) ---------- */
+.pasta {
+  --fw: min(46svh, 62vw, 27rem);
+  --folga: 0px; /* extra air between pieces when the screen has it */
+  --t: cubic-bezier(0.16, 1, 0.3, 1);
 }
-@keyframes drift {
-  from { transform: translate(-55%, 0); }
-  to   { transform: translate(-45%, 6%); }
+@media (min-width: 64rem) {
+  .pasta {
+    --folga: 4vw;
+  }
 }
-.atmos::after {
-  content: ""; position: absolute; inset: -50%;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
-  opacity: 0.035; mix-blend-mode: multiply;
+.pasta-corpo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--fw);
+  height: calc(var(--fw) * 1.24);
+  perspective: 1800px;
+  translate: -50% -50%;
+  transition: translate 0.8s var(--t);
+}
+.pasta[data-aberta="true"] .pasta-corpo {
+  translate: 0 -50%; /* the spine moves to the middle of the table */
+}
+.pasta-fundo,
+.pasta-folha,
+.pasta-capa {
+  position: absolute;
+  inset: 0;
+}
+.pasta-fundo {
+  background: #dba900;
+}
+.pasta-folha {
+  inset: 2.5% 2% 2.5% 3%;
+  background: #f7f7f4;
+  rotate: 0.8deg;
+}
+.pasta-capa {
+  z-index: 3;
+  cursor: pointer;
+  background: var(--color-gold);
+  border-left: 0.75rem solid #e6b400;
+  text-align: left;
+  transform-origin: left;
+  transition:
+    transform 0.9s var(--t),
+    z-index 0s 0.2s;
+}
+.pasta-capa:hover {
+  transform: rotateY(-14deg);
+}
+.pasta[data-aberta="true"] .pasta-capa {
+  z-index: 0;
+  transform: rotateY(-180deg);
+}
+.pasta-rotulo {
+  position: absolute;
+  inset: auto 8% 7%;
+  display: grid;
+  transition: opacity 0.2s;
+}
+.pasta-clipe {
+  position: absolute;
+  top: 12%;
+  right: -1.25rem;
+  width: 3.5rem;
+  padding: 0.8rem;
+  background: var(--color-ink);
+  color: var(--color-gold);
+  transition:
+    translate 0.5s var(--t),
+    opacity 0.2s;
+}
+.pasta[data-aberta="true"] :is(.pasta-rotulo, .pasta-clipe) {
+  opacity: 0;
+}
+.pasta[data-aberta="true"] .pasta-clipe {
+  translate: 3rem 0;
+}
+.pasta-peca {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  /* shut in the folder: same pile, slightly off square, tips showing */
+  transform: translate(-50%, -56%) scale(0.86) rotate(calc(var(--r) * 0.8));
+  transition:
+    transform 0.6s var(--t),
+    z-index 0s 0.3s;
+  transition-delay: calc((3 - var(--i)) * 30ms), 0.3s;
+}
+.pasta[data-aberta="true"] .pasta-peca {
+  z-index: 4;
+  transform: translate(
+      calc(
+        -50% - var(--fw) / 2 + var(--x) * var(--H) + var(--n) * var(--folga)
+      ),
+      -50%
+    )
+    rotate(var(--r));
+  transition:
+    transform 1s var(--t),
+    z-index 0s 0.18s;
+  transition-delay: calc(0.22s + var(--i) * 70ms), 0.18s;
+}
+
+/* ---------- etapas (Stepper.tsx) ---------- */
+.cabeca {
+  position: absolute;
+  top: -0.6rem;
+  bottom: -0.6rem;
+  left: calc(var(--p, 0) * 100%);
+  width: 4px;
+  margin-left: -2px;
+  background: #fff;
+  pointer-events: none;
+}
+.cabeca svg {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  width: 2rem;
+  padding: 0.4rem;
+  translate: -50%;
+  background: #fff;
+  color: var(--color-ink);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cena .campo {
+    translate: 0 1.5rem;
+    opacity: 0;
+    transition: all 0.6s var(--default-transition-timing-function);
+    transition-delay: calc(var(--i) * 0.14s + 0.1s);
+  }
+  .cena[data-ativa="true"] .campo {
+    translate: none;
+    opacity: 1;
+  }
+  .envio {
+    transform: scaleX(0);
+  }
+  .cena[data-ativa="true"] .envio {
+    transform: none;
+    transition: transform 1.6s 0.3s cubic-bezier(0.45, 0, 0.2, 1);
+  }
+  .corte {
+    clip-path: inset(0 0 0 100%);
+  }
+  .cena[data-ativa="true"] .corte {
+    clip-path: inset(0 0 0 0);
+    transition: clip-path 1.4s 0.35s cubic-bezier(0.65, 0, 0.2, 1);
+  }
+}
+.selo {
+  translate: -50% -50%;
+  rotate: -4deg;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .selo {
+    scale: 1.5;
+    opacity: 0;
+  }
+  .cena[data-ativa="true"] .selo {
+    scale: 1;
+    opacity: 1;
+    transition: all 0.35s 0.45s cubic-bezier(0.2, 0, 0, 1);
+  }
+}
+
+/* ---------- cupom do pedido (LeadForm.tsx) ---------- */
+.cupom {
+  /* room for the full receipt from the start, so typing never moves the page */
+  min-height: 26rem;
+  position: relative; /* over the machine: the paper leaves through the slot */
+  margin: -0.95rem 9% 0;
+  overflow: clip;
+}
+.cupom-papel {
+  max-width: 27rem;
+  margin-inline: auto;
+  padding: 1.75rem 1.5rem 2rem;
+  background: #f9f9f6;
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  text-align: center;
+  user-select: none;
+  /* torn along the teeth */
+  --d: 0.75rem;
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--d)) no-repeat,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg)
+      bottom / var(--d) var(--d) repeat-x;
+  transform: translateY(-101%);
+  transition:
+    transform 1.7s steps(16),
+    translate 0.4s var(--default-transition-timing-function),
+    rotate 0.4s var(--default-transition-timing-function);
+}
+.cupom[data-ligada="true"] .cupom-papel {
+  transform: none;
+}
+.cupom[data-solto="true"] .cupom-papel {
+  translate: 0 2.5rem;
+  rotate: 2.5deg;
+}
+.cupom-papel hr {
+  margin-block: 0.9rem;
+  border: 0;
+  border-top: 2px dashed rgb(10 10 10 / 0.35);
+}
+.cupom-item,
+.cupom-linha > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  text-align: left;
+}
+.cupom-item b,
+.cupom-linha b {
+  text-align: right;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.cupom-item b:last-child {
+  white-space: nowrap;
+}
+.cupom-linha {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s steps(5);
+}
+.cupom-linha > div {
+  min-height: 0;
+  overflow: hidden;
+}
+.cupom-linha[data-tem="true"] {
+  grid-template-rows: 1fr;
+}
+.puxe {
+  display: none;
+  margin-top: 1.25rem;
+}
+@media (pointer: fine) {
+  .cupom {
+    min-height: 29rem;
+  }
+  .cupom-papel {
+    cursor: grab;
+  }
+  .cupom-papel:active {
+    cursor: grabbing;
+  }
+  .puxe {
+    display: block;
+  }
+}
+
+/* ---------- rolagem: parallax e títulos (só CSS; sem suporte, a página fica parada e inteira) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* headings go from raw to finished as they come up, left to right like the handle */
+    .titulo {
+      --cor: var(--color-ink);
+      background: linear-gradient(
+          90deg,
+          var(--cor) 50%,
+          color-mix(in srgb, var(--cor) 24%, transparent) 50%
+        )
+        100% 0 / 200% 100%;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: finaliza linear both;
+      animation-timeline: view(block);
+      animation-range: entry 60% cover 38%;
+    }
+    .on-dark .titulo {
+      --cor: #fff;
+    }
+    .fundo-parallax {
+      animation: fundo linear both;
+      animation-timeline: view(block);
+    }
+    @media (min-width: 48rem) {
+      .pista {
+        animation: pista linear both;
+        animation-timeline: view(block);
+      }
+    }
+  }
+}
+@keyframes finaliza {
+  to {
+    background-position: 0 0;
+  }
+}
+@keyframes fundo {
+  from {
+    transform: translateY(-9%) scale(1.18);
+  }
+  to {
+    transform: translateY(9%) scale(1.18);
+  }
+}
+@keyframes pista {
+  from {
+    transform: translateY(var(--d, 0));
+  }
+  to {
+    transform: translateY(calc(var(--d, 0px) * -1));
+  }
+}
+
+dialog::backdrop {
+  background: rgb(10 10 10 / 0.94);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .atmos__light { animation: none; }
-  * { scroll-behavior: auto !important; }
+  #scroller {
+    scroll-behavior: auto;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
 }

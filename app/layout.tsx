@@ -1,47 +1,50 @@
-import type { Metadata } from "next";
-import { Anton, Inter, Permanent_Marker } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Anton, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import SmoothScroll from "@/components/smooth-scroll";
 
 const anton = Anton({
-  weight: "400",
   variable: "--font-anton",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const permanentMarker = Permanent_Marker({
   weight: "400",
-  variable: "--font-permanent-marker",
   subsets: ["latin"],
-  display: "swap",
+});
+const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
+// only the receipt uses it, at the end of the page
+const mono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+  preload: false,
 });
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-export const metadata: Metadata = {
-  title: "HANDLE — Estúdio digital",
-  description:
-    "Estúdio digital independente: landing pages, frontend, backend, UI/UX, edição de vídeo, captação e marketing. Design, código e imagem com acabamento de estúdio.",
+// draw under the notch/home indicator; hero, bar and footer pad themselves with safe-area insets
+export const viewport: Viewport = {
+  viewportFit: "cover",
+  themeColor: "#0a0a0a",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+const title = "Handle | Você grava. A gente finaliza.";
+const description =
+  "Edição, motion e design para quem já aparece na câmera. Diagnóstico gratuito do seu perfil + 3 roteiros prontos para o seu nicho. Florianópolis.";
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://handle-filmes.vercel.app"),
+  title,
+  description,
+  openGraph: { title, description, locale: "pt_BR", type: "website", url: "/" },
+  twitter: { card: "summary_large_image" },
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="pt-BR"
-      className={`${anton.variable} ${permanentMarker.variable} ${inter.variable} antialiased`}
+      className={`${anton.variable} ${geist.variable} ${mono.variable} antialiased`}
     >
       <body>
-        <div className="atmos" aria-hidden="true">
-          <span className="atmos__light" />
+        {/* The page scrolls inside this box, not the document: iOS 26 draws scrolled document
+            content under its translucent status bar, which nothing on the page can cover. */}
+        <div id="scroller" className="relative h-dvh overflow-y-auto">
+          <div>{children}</div>
         </div>
-        <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>
   );

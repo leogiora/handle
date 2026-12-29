@@ -36,9 +36,13 @@ yarn-error.log*
 # vercel
 .vercel
 
-# impeccable (design tool bookkeeping: config, critique snapshots)
-.impeccable/
-
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+.vercel
+.env*
+
+# ferramentas locais
+.impeccable
+.claude
