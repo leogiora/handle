@@ -1,11 +1,12 @@
 "use client";
+import { useEffect, useRef, useState } from "react";
+import { Arrow, Play } from "./icons";
 
 const reels = [
   {
-    src: "andro-cidade",
+    src: "andro-lista",
     nome: "AndroClinic",
-    feito:
-      "A mensagem do paciente, a contagem e o mapa do Brasil entram junto com a fala.",
+    feito: "A lista se marca sozinha enquanto o médico conta.",
   },
   {
     src: "meno-ano-novo",
@@ -14,44 +15,130 @@ const reels = [
       "Legenda que acende na palavra, tela dividida e etiquetas no ritmo de quem fala.",
   },
   {
+    src: "andro-cidade",
+    nome: "AndroClinic",
+    feito:
+      "A mensagem do paciente, a contagem e o mapa do Brasil entram junto com a fala.",
+  },
+  {
+    src: "andro-mito",
+    nome: "AndroClinic",
+    feito:
+      "O estrago do mito em cinco itens, um por vez, com imagens de apoio.",
+  },
+  {
     src: "andro-tempo",
     nome: "AndroClinic",
     feito: "Barras e listas que se completam conforme o médico explica.",
   },
 ];
+const MEIO = 2;
 
+// A curved row of screens: the one in the middle faces you, the others turn away (CSS, .parede)
 export default function Reels() {
+  const fila = useRef<HTMLUListElement>(null);
+  const [qual, setQual] = useState(MEIO);
+  const [tocando, setTocando] = useState("");
+
+  const ir = (i: number, behavior: ScrollBehavior = "smooth") => {
+    const ul = fila.current!;
+    const li = ul.children[
+      Math.min(reels.length - 1, Math.max(0, i))
+    ] as HTMLElement;
+    ul.scrollTo({
+      left: li.offsetLeft + li.offsetWidth / 2 - ul.clientWidth / 2,
+      behavior,
+    });
+  };
+  useEffect(() => ir(MEIO, "instant"), []);
+
   return (
-    <ul
-      className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-4 md:mx-0 md:grid md:grid-cols-[repeat(3,minmax(0,27rem))] md:justify-between md:gap-8 md:overflow-visible md:p-0"
-      // one soundtrack at a time
-      onPlayCapture={(e) => {
-        for (const v of e.currentTarget.querySelectorAll("video"))
-          if (v !== e.target) v.pause();
-      }}
-    >
-      {reels.map(({ src, nome, feito }, i) => (
-        <li
-          key={src}
-          // the middle column travels further than its neighbours
-          style={
-            { "--d": ["1.5rem", "6rem", "3rem"][i] } as React.CSSProperties
-          }
-          className="pista w-[74vw] shrink-0 snap-start sm:w-[44vw] md:w-auto"
+    <>
+      <ul
+        ref={fila}
+        className="parede"
+        onScroll={(e) => {
+          const ul = e.currentTarget;
+          const c = ul.scrollLeft + ul.clientWidth / 2;
+          const d = [...ul.children].map((li) =>
+            Math.abs(
+              (li as HTMLElement).offsetLeft +
+                (li as HTMLElement).offsetWidth / 2 -
+                c,
+            ),
+          );
+          setQual(d.indexOf(Math.min(...d)));
+        }}
+        // one soundtrack at a time
+        onPlayCapture={(e) => {
+          for (const v of e.currentTarget.querySelectorAll("video"))
+            if (v !== e.target) v.pause();
+        }}
+      >
+        {reels.map(({ src, nome, feito }, i) => (
+          <li key={src}>
+            <div className="moldura">
+              <div className="relative overflow-clip rounded-[1.375rem]">
+                <video
+                  controls={tocando === src}
+                  playsInline
+                  preload="none"
+                  poster={`/trabalhos/${src}.webp`}
+                  src={`/trabalhos/${src}.mp4`}
+                  aria-label={`Vídeo completo: ${nome}`}
+                  className="aspect-9/16 w-full bg-ink object-cover"
+                />
+                {tocando !== src && (
+                  <button
+                    type="button"
+                    aria-label={`Tocar vídeo: ${nome}. ${feito}`}
+                    onClick={(e) => {
+                      ir(i);
+                      setTocando(src);
+                      const v = e.currentTarget
+                        .previousElementSibling as HTMLVideoElement;
+                      v.play().catch(() => {});
+                    }}
+                    className="group absolute inset-0 grid cursor-pointer place-items-center"
+                  >
+                    <span className="ouro grid size-16 place-items-center rounded-full transition-[scale] duration-500 group-hover:scale-110 group-active:scale-95">
+                      <Play />
+                    </span>
+                  </button>
+                )}
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <div className="mx-auto mt-8 flex max-w-[40rem] items-center justify-between gap-5 px-5">
+        <button
+          type="button"
+          aria-label="Vídeo anterior"
+          disabled={qual === 0}
+          onClick={() => ir(qual - 1)}
+          className="vidro grid size-12 shrink-0 cursor-pointer place-items-center rounded-full transition-[scale,opacity] duration-500 active:scale-90 disabled:opacity-35 [&>svg]:rotate-180"
         >
-          <video
-            controls
-            playsInline
-            preload="none"
-            poster={`/trabalhos/${src}.webp`}
-            src={`/trabalhos/${src}.mp4`}
-            aria-label={`Vídeo completo: ${nome}`}
-            className="aspect-9/16 w-full bg-ink object-cover"
-          />
-          <h3 className="mt-4 font-display text-2xl uppercase">{nome}</h3>
-          <p className="mt-1 max-w-[30ch] text-pretty">{feito}</p>
-        </li>
-      ))}
-    </ul>
+          <Arrow />
+        </button>
+        <div role="status" className="min-h-24 text-center">
+          <h3 className="font-display text-2xl font-semibold tracking-tight">
+            {reels[qual].nome}
+          </h3>
+          <p className="mt-1.5 text-balance text-white/80">
+            {reels[qual].feito}
+          </p>
+        </div>
+        <button
+          type="button"
+          aria-label="Próximo vídeo"
+          disabled={qual === reels.length - 1}
+          onClick={() => ir(qual + 1)}
+          className="vidro grid size-12 shrink-0 cursor-pointer place-items-center rounded-full transition-[scale,opacity] duration-500 active:scale-90 disabled:opacity-35"
+        >
+          <Arrow />
+        </button>
+      </div>
+    </>
   );
 }

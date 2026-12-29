@@ -1,12 +1,12 @@
-import Credits from "@/components/Credits";
+import Camadas from "@/components/Camadas";
 import Folder from "@/components/Folder";
-import Hero from "@/components/Hero";
 import LeadForm from "@/components/LeadForm";
+import Letreiro from "@/components/Letreiro";
+import Nav from "@/components/Nav";
+import Palco from "@/components/Palco";
 import Reels from "@/components/Reels";
 import Stepper from "@/components/Stepper";
-import { Cta, Logo, Plus } from "@/components/icons";
-
-const wrap = "mx-auto max-w-[120rem] px-5 md:px-[clamp(1.5rem,3.2vw,3.5rem)]";
+import { Logo, Plus } from "@/components/icons";
 
 const faq = [
   [
@@ -36,71 +36,33 @@ export default function Home() {
     <>
       <a
         href="#trabalhos"
-        className="fixed top-2 left-2 z-50 -translate-y-20 bg-ink px-4 py-3 text-gold focus:translate-y-0"
+        className="ouro fixed top-2 left-2 z-50 -translate-y-20 rounded-full px-5 py-3 focus:translate-y-0"
       >
         Pular para os trabalhos
       </a>
+      <Nav />
       <main>
-        <Hero />
+        <Palco />
+        <Letreiro />
+        <Camadas />
 
-        {/* sits under the hero and sticks to the top from there on: no script needed */}
-        <nav
-          aria-label="Principal"
-          className="on-dark sticky top-0 z-20 bg-ink pt-[env(safe-area-inset-top)] text-white"
-        >
-          <div
-            className={`${wrap} flex h-16 items-center justify-between gap-6`}
-          >
-            <a href="#topo" aria-label="Handle, voltar ao topo">
-              <Logo className="h-6 w-auto" />
-            </a>
-            <div className="flex items-center gap-8">
-              {[
-                ["#trabalhos", "Trabalhos"],
-                ["#como-funciona", "Como funciona"],
-                ["#duvidas", "Dúvidas"],
-              ].map(([href, t]) => (
-                <a
-                  key={href}
-                  href={href}
-                  className="hidden py-3 transition-colors hover:text-gold md:block"
-                >
-                  {t}
-                </a>
-              ))}
-              <Cta className="-mr-5 h-16 bg-gold text-base text-ink md:mr-0 md:h-12">
-                Diagnóstico gratuito
-              </Cta>
-            </div>
+        <section id="videos" className="overflow-x-clip py-24 md:py-36">
+          <div className="sobe mx-auto max-w-[46rem] px-5 text-center">
+            <h2 className="titulo-1">Corte bom se vê inteiro.</h2>
+            <p className="mt-5 text-lg text-white/80 md:text-xl">
+              Cinco vídeos completos, com som. Do gancho até a chamada final.
+            </p>
           </div>
-        </nav>
-
-        <Credits />
-
-        <section id="videos" className="bg-mist py-20 md:py-32">
-          <div className={wrap}>
-            <div className="mb-12 grid items-end gap-4 md:mb-16 md:grid-cols-[2fr_1fr] md:gap-8">
-              <h2 className="titulo">Corte bom se vê inteiro.</h2>
-              <p className="max-w-[34ch] text-lg text-pretty">
-                Três vídeos completos, com som. Do gancho até a chamada final.
-              </p>
-            </div>
-            <Reels />
-          </div>
+          <Reels />
         </section>
 
-        <section
-          aria-labelledby="design"
-          className="overflow-x-clip bg-mist pb-20 md:pb-32"
-        >
-          <div
-            className={`${wrap} mb-10 grid items-end gap-4 md:grid-cols-[2fr_1fr] md:gap-8`}
-          >
-            <h2 id="design" className="titulo">
+        <section aria-labelledby="design" className="pb-28 md:pb-44">
+          <div className="sobe mx-auto max-w-[46rem] px-5 text-center">
+            <h2 id="design" className="titulo-1">
               E tem design que sai da tela.
             </h2>
-            <p className="max-w-[34ch] text-lg text-pretty">
-              Abra a pasta de cada cliente. Toque em uma peça para ver de perto.
+            <p className="mt-5 text-lg text-white/80 md:text-xl">
+              Abra a pasta de cada cliente para ver as peças.
             </p>
           </div>
           <Folder />
@@ -110,35 +72,31 @@ export default function Home() {
 
         <section
           id="duvidas"
-          className="on-dark bg-raw py-20 text-white md:py-32"
+          className="mx-auto max-w-[54rem] px-5 py-24 md:py-40"
         >
-          <div className={`${wrap} grid gap-10 lg:grid-cols-[1fr_1.4fr]`}>
-            <h2 className="titulo max-w-[10ch]">Antes de você perguntar.</h2>
-            <div>
-              {faq.map(([q, a]) => (
-                <details
-                  key={q}
-                  name="faq"
-                  className="group border-b border-white/25"
-                >
-                  <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-6 py-5 text-xl font-medium md:text-2xl">
-                    {q}
-                    <Plus className="shrink-0 text-gold transition-transform group-open:rotate-45" />
-                  </summary>
-                  <p className="-mt-1 mb-6 max-w-[58ch] text-white/85">{a}</p>
-                </details>
-              ))}
-            </div>
+          <h2 className="titulo-1 sobe text-center">
+            Antes de você perguntar.
+          </h2>
+          <div className="mt-12 grid gap-3">
+            {faq.map(([q, a]) => (
+              <details key={q} name="faq" className="duvida sobe group">
+                <summary>
+                  {q}
+                  <span className="grid size-11 shrink-0 place-items-center rounded-full bg-white/10 text-gold transition-[background-color,color] duration-500 group-open:bg-gold group-open:text-ink">
+                    <Plus className="transition-transform duration-500 group-open:rotate-45" />
+                  </span>
+                </summary>
+                <p>{a}</p>
+              </details>
+            ))}
           </div>
         </section>
 
-        <section id="contato" className="bg-gold py-16 md:py-24">
-          <div
-            className={`${wrap} grid lg:grid-cols-[1fr_1.15fr] lg:grid-rows-[auto_1fr]`}
-          >
-            <div className="pb-10 lg:pr-12">
-              <h2 className="titulo">Comece pelo diagnóstico.</h2>
-              <p className="mt-5 max-w-[36ch] text-lg text-pretty md:text-xl">
+        <section id="contato" className="contato">
+          <div className="contato-grade">
+            <div className="contato-texto">
+              <h2 className="titulo-1">Comece pelo diagnóstico.</h2>
+              <p className="mt-5 max-w-[30rem] text-lg text-pretty text-white/85 md:text-xl">
                 É gratuito. Em até 3 dias úteis você recebe a análise do seu
                 perfil e 3 roteiros prontos para o seu nicho.
               </p>
@@ -148,13 +106,16 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="on-dark flex flex-col justify-between gap-4 border-t border-white/20 bg-ink px-5 pt-8 pb-[max(2rem,env(safe-area-inset-bottom))] text-sm text-white/80 md:flex-row md:items-center md:px-[clamp(1.5rem,3.2vw,3.5rem)]">
-        <a href="#topo" aria-label="Handle, voltar ao topo" className="py-2">
-          <Logo className="h-7 w-auto text-white" />
+      <footer className="rodape">
+        <div className="mx-auto flex max-w-[96rem] flex-col gap-3 px-5 text-white/75 md:flex-row md:justify-between md:px-10">
+          <span>Edição, motion e design. Florianópolis/SC</span>
+          <span>© {new Date().getFullYear()} Handle</span>
+        </div>
+        <a href="#topo" aria-label="Handle, voltar ao topo">
+          <Logo className="w-full" />
         </a>
-        <span>Edição, motion e design. Florianópolis/SC</span>
-        <span>© {new Date().getFullYear()} Handle</span>
       </footer>
+      <span aria-hidden className="grao" />
     </>
   );
 }

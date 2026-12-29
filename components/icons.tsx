@@ -7,13 +7,15 @@ import {
   WarningCircle,
   X,
 } from "@phosphor-icons/react/ssr";
+import { H } from "./marca";
 
 // One icon family (Phosphor, bold) at one weight across the page.
+
 export const Arrow = () => <ArrowRight aria-hidden size={18} weight="bold" />;
 
 export const Play = () => <PlayIcon aria-hidden size={18} weight="fill" />;
 
-// Anything that moves by itself for more than 5 s can be stopped
+// Pauses the moving stage: rotation and background videos
 export const PauseButton = ({
   paused,
   onClick,
@@ -26,13 +28,13 @@ export const PauseButton = ({
   <button
     type="button"
     onClick={onClick}
-    aria-label={paused ? "Tocar vídeo de fundo" : "Pausar vídeo de fundo"}
-    className={`absolute right-5 z-10 grid size-11 cursor-pointer place-items-center bg-ink text-white transition-colors hover:text-gold md:right-[clamp(1.5rem,3.2vw,3.5rem)] ${className}`}
+    aria-label={paused ? "Retomar as animações" : "Pausar as animações"}
+    className={`vidro grid size-11 cursor-pointer place-items-center rounded-full text-white transition-colors hover:text-gold ${className}`}
   >
     {paused ? (
-      <PlayIcon aria-hidden size={18} weight="fill" />
+      <PlayIcon aria-hidden size={16} weight="fill" />
     ) : (
-      <Pause aria-hidden size={18} weight="fill" />
+      <Pause aria-hidden size={16} weight="fill" />
     )}
   </button>
 );
@@ -51,27 +53,37 @@ export const Plus = ({ className = "" }: { className?: string }) => (
   <PlusIcon aria-hidden size={18} weight="bold" className={className} />
 );
 
-// The page's one call to action, always pointing at the form
-export const Cta = ({
-  className,
-  children,
+// Pill with its own round key inside. `cor` paints the pill, the key takes the opposite
+export const pilula =
+  "group inline-flex min-h-14 cursor-pointer items-center justify-between gap-3 rounded-full py-1.5 pr-1.5 pl-6 text-[1.0625rem] max-[24.4rem]:gap-2 max-[24.4rem]:pl-5 max-[24.4rem]:text-base sm:gap-5 sm:pl-7 sm:text-lg font-medium whitespace-nowrap transition-[scale,box-shadow,background-color] duration-500 active:scale-[0.97]";
+
+export const Tecla = ({
+  className = "bg-ink text-gold",
+  children = <Arrow />,
 }: {
-  className: string;
-  children: React.ReactNode;
+  className?: string;
+  children?: React.ReactNode;
 }) => (
-  <a
-    href="#contato"
-    className={`group inline-flex min-h-12 items-center justify-between gap-4 px-5 font-display text-lg whitespace-nowrap uppercase transition-transform active:scale-[0.98] ${className}`}
+  <span
+    className={`grid size-11 shrink-0 place-items-center rounded-full transition-[translate,scale] duration-500 group-hover:translate-x-0.5 group-hover:scale-[1.06] ${className}`}
   >
     {children}
-    <span className="transition-transform group-hover:translate-x-1">
-      <Arrow />
-    </span>
-  </a>
+  </span>
 );
 
-const H =
-  "M36 32 H100 V108 H156 V32 H220 V224 H156 V148 H100 V224 H36 Z M62 50 H74 A4 4 0 0 1 78 54 V74 A4 4 0 0 1 74 78 H62 A4 4 0 0 1 58 74 V54 A4 4 0 0 1 62 50 Z M62 114 H74 A4 4 0 0 1 78 118 V138 A4 4 0 0 1 74 142 H62 A4 4 0 0 1 58 138 V118 A4 4 0 0 1 62 114 Z M62 178 H74 A4 4 0 0 1 78 182 V202 A4 4 0 0 1 74 206 H62 A4 4 0 0 1 58 202 V182 A4 4 0 0 1 62 178 Z M182 50 H194 A4 4 0 0 1 198 54 V74 A4 4 0 0 1 194 78 H182 A4 4 0 0 1 178 74 V54 A4 4 0 0 1 182 50 Z M182 114 H194 A4 4 0 0 1 198 118 V138 A4 4 0 0 1 194 142 H182 A4 4 0 0 1 178 138 V118 A4 4 0 0 1 182 114 Z M182 178 H194 A4 4 0 0 1 198 182 V202 A4 4 0 0 1 194 206 H182 A4 4 0 0 1 178 202 V182 A4 4 0 0 1 182 178 Z";
+// The page's one call to action, always pointing at the form
+export const Cta = ({
+  className = "",
+  children,
+}: {
+  className?: string;
+  children: React.ReactNode;
+}) => (
+  <a href="#contato" className={`${pilula} ouro ${className}`}>
+    {children}
+    <Tecla />
+  </a>
+);
 
 // The H alone: the grip of the handle
 export const Mark = () => (

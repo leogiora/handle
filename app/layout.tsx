@@ -1,10 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, Geist, Geist_Mono } from "next/font/google";
+import { Funnel_Display, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const anton = Anton({
-  variable: "--font-anton",
-  weight: "400",
+const display = Funnel_Display({
+  variable: "--font-funnel",
   subsets: ["latin"],
 });
 const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
@@ -18,7 +17,7 @@ const mono = Geist_Mono({
 // draw under the notch/home indicator; hero, bar and footer pad themselves with safe-area insets
 export const viewport: Viewport = {
   viewportFit: "cover",
-  themeColor: "#0a0a0a",
+  themeColor: "#0b0a07",
 };
 
 const title = "Handle | Você grava. A gente finaliza.";
@@ -37,7 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="pt-BR"
-      className={`${anton.variable} ${geist.variable} ${mono.variable} antialiased`}
+      className={`${display.variable} ${geist.variable} ${mono.variable} antialiased`}
     >
       <body>
         {/* The page scrolls inside this box, not the document: iOS 26 draws scrolled document
