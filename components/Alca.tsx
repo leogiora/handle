@@ -8,7 +8,7 @@ import { useCalm } from "./useCalm";
 const VW = 608;
 const VH = 1080;
 
-export default function Alca({ ativa }: { ativa: boolean }) {
+export default function Alca() {
   const root = useRef<HTMLDivElement>(null);
   const film = useRef<HTMLCanvasElement>(null);
   const video = useRef<HTMLVideoElement>(null);
@@ -102,7 +102,7 @@ export default function Alca({ ativa }: { ativa: boolean }) {
 
   useEffect(() => {
     const v = video.current!;
-    if (!ativa || calm) return;
+    if (calm) return;
     const io = new IntersectionObserver(([e]) =>
       e.isIntersecting ? void v.play().catch(() => {}) : v.pause(),
     );
@@ -111,10 +111,10 @@ export default function Alca({ ativa }: { ativa: boolean }) {
       io.disconnect();
       v.pause();
     };
-  }, [ativa, calm]);
+  }, [calm]);
 
   return (
-    <div ref={root} className="alca" data-ativa={ativa} inert={!ativa}>
+    <div ref={root} className="alca">
       <canvas
         ref={film}
         className="size-full"
@@ -144,7 +144,7 @@ export default function Alca({ ativa }: { ativa: boolean }) {
         muted
         loop
         playsInline
-        preload={ativa ? "auto" : "metadata"}
+        preload="metadata"
         aria-hidden
         tabIndex={-1}
       />

@@ -1,17 +1,17 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Mark, pilula, Tecla, Warn } from "./icons";
+import { confete } from "./confete";
+import { Mark, Seta, Warn } from "./icons";
 
-// errors read as a gold plate with an icon, never as another label
+// errors read as a dark plate with an icon, never as another label
 const error =
-  "flex items-center gap-2 rounded-xl bg-gold px-3 py-2 font-semibold text-ink";
+  "flex items-center gap-2 rounded-lg bg-ink px-3 py-2 font-medium text-white";
 
 // TODO: número real (DDI + DDD + número, só dígitos). Vazio, o WhatsApp abre com a mensagem
 // pronta e a pessoa escolhe o contato: melhor do que mandar o pedido para um desconhecido.
 const WHATSAPP = "";
 
-const field =
-  "campo-form w-full rounded-2xl px-5 py-3.5 text-lg text-white [&>option]:bg-white [&>option]:text-ink";
+const field = "campo-form";
 
 const selects = [
   [
@@ -59,6 +59,13 @@ const perfil = (v = "") => {
   return ig && `@${ig}`;
 };
 
+// what happens after sending, printed on the receipt
+const proximos = [
+  ["No mesmo dia útil", "Resposta no seu WhatsApp"],
+  ["Em até 3 dias úteis", "Análise do perfil e 3 roteiros"],
+  ["Até 7 dias após o material", "Primeiros vídeos editados"],
+] as const;
+
 // The form is a receipt printer: every answer prints a line, and sending tears the paper off
 export default function LeadForm() {
   const form = useRef<HTMLFormElement>(null);
@@ -68,6 +75,8 @@ export default function LeadForm() {
   const faltam = ["nome", "area", "servico"].filter(
     (k) => !dados[k]?.trim(),
   ).length;
+  const nome = dados.nome?.trim().split(/\s+/)[0];
+  const ola = nome ? `Olá, ${nome}` : "Olá!";
   const [link, setLink] = useState<string | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
@@ -142,119 +151,126 @@ export default function LeadForm() {
     ].join("\n");
     const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
     setLink(url);
-    window.location.href = url; // same tab: new-tab popups are blocked in Instagram's in-app browser
+    // same tab: new-tab popups are blocked in Instagram's in-app browser
+    const abre = () => (window.location.href = url);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return abre();
+    confete();
+    // time to enjoy it. Under a second on phones, so the browser still counts the tap when it
+    // hands over to the WhatsApp app
+    setTimeout(abre, matchMedia("(pointer: coarse)").matches ? 900 : 1900);
   }
 
   return (
     <>
-      <div className="moldura contato-form">
-        <div className="moldura-dentro">
-          <form
-            ref={form}
-            noValidate
-            onSubmit={submit}
-            onChange={(e) => {
-              setDados(
-                Object.fromEntries(new FormData(e.currentTarget)) as Record<
-                  string,
-                  string
-                >,
-              );
-              // a field's error clears as soon as it is edited
-              const { name } = e.target as unknown as HTMLInputElement;
-              if (errors[name]) setErrors((prev) => ({ ...prev, [name]: "" }));
-            }}
-            className="grid grid-cols-1 gap-5 sm:grid-cols-2"
-          >
-            <label className="grid gap-2 text-[0.9375rem] text-white/90 sm:col-span-2">
-              Seu nome
-              <input
-                name="nome"
+      <div className="contato-form">
+        <form
+          ref={form}
+          noValidate
+          onSubmit={submit}
+          onChange={(e) => {
+            setDados(
+              Object.fromEntries(new FormData(e.currentTarget)) as Record<
+                string,
+                string
+              >,
+            );
+            // a field's error clears as soon as it is edited
+            const { name } = e.target as unknown as HTMLInputElement;
+            if (errors[name]) setErrors((prev) => ({ ...prev, [name]: "" }));
+          }}
+          className="grid grid-cols-1 gap-5 sm:grid-cols-2"
+        >
+          <label className="grid gap-2 text-[0.9375rem] font-medium sm:col-span-2">
+            Seu nome
+            <input
+              name="nome"
+              required
+              maxLength={80}
+              pattern=".*\S.*"
+              autoComplete="name"
+              spellCheck={false}
+              aria-invalid={!!errors.nome}
+              aria-describedby={errors.nome ? "erro-nome" : undefined}
+              className={field}
+            />
+            {errors.nome && (
+              <span id="erro-nome" className={error}>
+                <Warn />
+                {errors.nome}
+              </span>
+            )}
+          </label>
+          {/* the diagnosis is of their profile: asking for it saves a round trip on WhatsApp */}
+          <label className="grid gap-2 text-[0.9375rem] font-medium sm:col-span-2">
+            @ do Instagram (opcional)
+            <input
+              name="instagram"
+              maxLength={40}
+              autoComplete="off"
+              autoCapitalize="none"
+              spellCheck={false}
+              placeholder="@seuperfil"
+              className={field}
+            />
+          </label>
+          {selects.map(([name, label, options]) => (
+            <label
+              key={name}
+              className="grid content-start gap-2 text-[0.9375rem] font-medium"
+            >
+              {label}
+              <select
+                name={name}
                 required
-                maxLength={80}
-                pattern=".*\S.*"
-                autoComplete="name"
-                spellCheck={false}
-                aria-invalid={!!errors.nome}
-                aria-describedby={errors.nome ? "erro-nome" : undefined}
+                defaultValue=""
+                aria-invalid={!!errors[name]}
+                aria-describedby={errors[name] ? `erro-${name}` : undefined}
                 className={field}
-              />
-              {errors.nome && (
-                <span id="erro-nome" className={error}>
+              >
+                <option value="" disabled>
+                  Selecione
+                </option>
+                {options.map((o) => (
+                  <option key={o}>{o}</option>
+                ))}
+              </select>
+              {errors[name] && (
+                <span id={`erro-${name}`} className={error}>
                   <Warn />
-                  {errors.nome}
+                  {errors[name]}
                 </span>
               )}
             </label>
-            {/* the diagnosis is of their profile: asking for it saves a round trip on WhatsApp */}
-            <label className="grid gap-2 text-[0.9375rem] text-white/90 sm:col-span-2">
-              @ do Instagram (opcional)
-              <input
-                name="instagram"
-                maxLength={40}
-                autoComplete="off"
-                autoCapitalize="none"
-                spellCheck={false}
-                placeholder="@seuperfil"
-                className={`${field} placeholder:text-white/65`}
-              />
-            </label>
-            {selects.map(([name, label, options]) => (
-              <label
-                key={name}
-                className="grid content-start gap-2 text-[0.9375rem] text-white/90"
-              >
-                {label}
-                <select
-                  name={name}
-                  required
-                  defaultValue=""
-                  aria-invalid={!!errors[name]}
-                  aria-describedby={errors[name] ? `erro-${name}` : undefined}
-                  className={`${field} invalid:text-white/65`}
+          ))}
+          <button
+            disabled={!!link}
+            className="btn btn-tinta mt-2 sm:col-span-2 disabled:opacity-70"
+          >
+            {link ? "Abrindo WhatsApp…" : "Quero meu diagnóstico gratuito"}
+            <Seta />
+          </button>
+          <p
+            role="status"
+            className="text-[0.9375rem] text-pretty text-ink/75 sm:col-span-2"
+          >
+            {link ? (
+              <>
+                Agora é só tocar em enviar na conversa. Não abriu sozinho?{" "}
+                <a
+                  href={link}
+                  className="font-medium underline underline-offset-4"
                 >
-                  <option value="" disabled>
-                    Selecione
-                  </option>
-                  {options.map((o) => (
-                    <option key={o}>{o}</option>
-                  ))}
-                </select>
-                {errors[name] && (
-                  <span id={`erro-${name}`} className={error}>
-                    <Warn />
-                    {errors[name]}
-                  </span>
-                )}
-              </label>
-            ))}
-            <button
-              disabled={!!link}
-              className={`${pilula} ouro mt-2 max-sm:gap-2 max-sm:pl-4 max-sm:text-base sm:col-span-2 disabled:opacity-70`}
-            >
-              {link ? "Abrindo WhatsApp…" : "Quero meu diagnóstico gratuito"}
-              <Tecla />
-            </button>
-            <p
-              role="status"
-              className="text-[0.9375rem] text-pretty text-white/75 sm:col-span-2"
-            >
-              {link ? (
-                <>
-                  Não abriu sozinho?{" "}
-                  <a href={link} className="text-gold underline">
-                    Abrir o WhatsApp
-                  </a>
-                  {WHATSAPP &&
-                    `. Sem WhatsApp neste computador? Chame no ${phone} pelo celular`}
-                  .
-                </>
-              ) : (
-                "Abre o WhatsApp com sua mensagem pronta. Resposta no mesmo dia útil, gratuito e sem compromisso."
-              )}
-            </p>
-          </form>
-        </div>
+                  Abrir o WhatsApp
+                </a>
+                {WHATSAPP &&
+                  `. Sem WhatsApp neste computador? Chame no ${phone} pelo celular`}
+                .
+              </>
+            ) : (
+              "Abre o WhatsApp com sua mensagem pronta. Resposta no mesmo dia útil, gratuito e sem compromisso."
+            )}
+          </p>
+        </form>
       </div>
 
       {/* the printer: the paper comes out next to what is being typed. It only repeats the
@@ -262,7 +278,7 @@ export default function LeadForm() {
       <div aria-hidden className="impressora" data-ligada={ligada}>
         <div className="impressora-corpo">
           <div className="impressora-visor">
-            <span className="text-[1.75rem] md:text-4xl">R$ 0,00</span>
+            <span className="impressora-ola">{ola}</span>
             <span className="flex items-center gap-2.5 text-sm">
               {faltam
                 ? `Falta${faltam > 1 ? "m" : ""} ${faltam} ${faltam > 1 ? "respostas" : "resposta"}`
@@ -277,6 +293,7 @@ export default function LeadForm() {
         </div>
         <div className="cupom" data-ligada={ligada} data-solto={!!link}>
           <div ref={papel} onPointerDown={puxar} className="cupom-papel">
+            <p className="cupom-titulo">Seus próximos passos</p>
             {linhas.map(([k, rotulo]) => {
               const v = k === "instagram" ? perfil(dados[k]) : dados[k]?.trim();
               return (
@@ -289,21 +306,16 @@ export default function LeadForm() {
               );
             })}
             <hr />
-            <div className="cupom-item">
-              <span>1 Diagnóstico do perfil</span>
-              <b>R$ 0,00</b>
-            </div>
-            <div className="cupom-item">
-              <span>3 Roteiros para o seu nicho</span>
-              <b>R$ 0,00</b>
-            </div>
+            <ol className="cupom-passos">
+              {proximos.map(([quando, oque]) => (
+                <li key={quando}>
+                  <b>{quando}</b>
+                  {oque}
+                </li>
+              ))}
+            </ol>
             <hr />
-            <div className="cupom-item text-lg md:text-xl">
-              <b>Total</b>
-              <b>R$ 0,00</b>
-            </div>
-            <p>Chega em até 3 dias úteis.</p>
-            <div className="mt-5 flex items-center justify-center gap-3">
+            <div className="flex items-center justify-center gap-3">
               <span className="w-9">
                 <Mark />
               </span>
